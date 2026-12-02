@@ -1,0 +1,11 @@
+'use client';
+/** JSON POST helper for client components. Never throws: network errors come back as { ok: false }. */
+export async function postJson<T = Record<string, unknown>>(url: string, body?: unknown): Promise<{ ok: boolean; error?: string } & T> {
+  try {
+    const res = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body ?? {}) });
+    const data = await res.json().catch(() => ({}));
+    return { ok: res.ok && data.ok !== false, ...data };
+  } catch {
+    return { ok: false, error: 'تعذّر الاتصال بالخادم، تحقق من الإنترنت وأعد المحاولة' } as { ok: boolean; error?: string } & T;
+  }
+}

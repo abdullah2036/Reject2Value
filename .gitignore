@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+.pglite/
+.env
+.env.local
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+ml/*.joblib
+ml/.venv/
+__pycache__/
+.vercel
+npm-debug.log*
