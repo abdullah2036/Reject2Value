@@ -5,7 +5,7 @@ import { deliver, mailProblem } from '@/lib/email/send';
 import { tpl } from '@/lib/email/templates';
 import { serverSecret } from './session';
 
-export type Purpose = 'signup' | 'login' | 'team';
+export type Purpose = 'signup' | 'login' | 'team' | 'team_signup';
 export const CODE_TTL_MS = 10 * 60 * 1000;
 export const MAX_ATTEMPTS = 5;
 const MIN_GAP_MS = 60 * 1000;

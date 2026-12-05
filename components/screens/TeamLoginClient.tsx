@@ -22,6 +22,8 @@ export function TeamLoginClient() {
   const codes = useCodeBoxes(verify);
 
   const v = {
+    title: 'دخول الفريق', signup: false, done: false, passwordHint: '••••••••',
+    note: 'حسابات الفريق تُفعَّل بعد موافقة أحد أعضائه الحاليين', altHref: '/team/signup', altLabel: 'طلب حساب جديد للفريق',
     email, password, codeSent, busy, error, box: codes.box,
     setEmail: (e: React.ChangeEvent<HTMLInputElement>) => setEmail(e.target.value),
     setPassword: (e: React.ChangeEvent<HTMLInputElement>) => setPassword(e.target.value),

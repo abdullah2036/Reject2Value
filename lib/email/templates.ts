@@ -37,8 +37,9 @@ ${code}${facts}${cta}</td></tr>
 const mail = (to: string, subject: string, b: Block): SentMail => ({ to, subject, ...layout(b) });
 
 export const tpl = {
-  code(to: string, purpose: 'signup' | 'login' | 'team', code: string): SentMail {
-    const what = purpose === 'signup' ? 'تأكيد إنشاء حسابك' : purpose === 'team' ? 'دخول بوابة الفريق' : 'تسجيل الدخول';
+  code(to: string, purpose: 'signup' | 'login' | 'team' | 'team_signup', code: string): SentMail {
+    const what = purpose === 'signup' ? 'تأكيد إنشاء حسابك' : purpose === 'team' ? 'دخول بوابة الفريق'
+      : purpose === 'team_signup' ? 'تأكيد طلب حساب الفريق' : 'تسجيل الدخول';
     return mail(to, `${code} رمز ${what} في Reject2Value`, {
       title: `رمز ${what}`,
       lines: ['أدخل هذا الرمز في الصفحة المفتوحة لديك، وهو صالح لمدة ١٠ دقائق.', 'إن لم تطلب هذا الرمز فتجاهل الرسالة، ولن يتغير شيء في حسابك.'],
@@ -147,6 +148,27 @@ export const tpl = {
     return mail(to, 'سؤال جديد من زائر الموقع', {
       title: 'سؤال لم يجد البوت إجابته',
       lines: [`«${question}»`, 'راجع الأسئلة الشائعة وأضف الإجابة إن تكرر السؤال.'],
+    });
+  },
+  teamRequest(to: string, name: string, email: string): SentMail {
+    return mail(to, `طلب انضمام إلى بوابة الفريق: ${name}`, {
+      title: 'طلب حساب جديد في بوابة الفريق',
+      lines: [`طلب ${name} حسابًا في بوابة الفريق، وأكّد بريده برمز التحقق.`, 'لن يتمكن من الدخول قبل أن يوافق عليه أحد أعضاء الفريق. إن لم تعرفه فارفض الطلب.'],
+      facts: [['الاسم', name], ['البريد', email]],
+      cta: { label: 'راجع الطلب', href: `${appUrl()}/admin/team` },
+    });
+  },
+  teamApproved(to: string, name: string): SentMail {
+    return mail(to, 'تم تفعيل حسابك في بوابة الفريق', {
+      title: `أهلًا ${name}`,
+      lines: ['وافق فريق Reject2Value على طلبك. ادخل من بوابة الفريق ببريدك وكلمة المرور التي اخترتها، ثم برمز التحقق الذي يصلك.'],
+      cta: { label: 'ادخل بوابة الفريق', href: `${appUrl()}/team` },
+    });
+  },
+  teamDeclined(to: string, name: string): SentMail {
+    return mail(to, 'بخصوص طلبك في بوابة الفريق', {
+      title: `مرحبًا ${name}`,
+      lines: ['لم تتم الموافقة على طلب حساب الفريق. إن كان ذلك خطأً فتواصل مع مدير المنصة.'],
     });
   },
 };
