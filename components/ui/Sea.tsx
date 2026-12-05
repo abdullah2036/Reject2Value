@@ -4,7 +4,7 @@
  * - renders at a fraction of the CSS size with a pixel budget, so large screens don't cost more
  * - 30 fps on phones and low-core devices, 60 fps elsewhere
  * - stops completely while off screen or in a background tab
- * - starts after the page has painted, never blocks the first render
+ * - starts after the page has painted, never blocks the first render, and fades in
  * - one still frame when the visitor prefers reduced motion; hidden if WebGL is unavailable
  */
 import { useEffect, useRef } from 'react';
@@ -66,14 +66,19 @@ function start(c: HTMLCanvasElement, variant: Variant, target: HTMLElement | nul
   const minGap = lowPower ? 1000 / 30 - 2 : 0;
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  let cw = 0, ch = 0;
   const size = () => {
     let s = small ? 0.5 : 0.6;
     const px = c.clientWidth * c.clientHeight * s * s;
     if (px > PIXEL_BUDGET) s *= Math.sqrt(PIXEL_BUDGET / px);
-    c.width = Math.max(2, Math.round(c.clientWidth * s));
-    c.height = Math.max(2, Math.round(c.clientHeight * s));
-    g.viewport(0, 0, c.width, c.height);
-    g.uniform2f(ur, c.width, c.height);
+    const w = Math.max(2, Math.round(c.clientWidth * s)), h = Math.max(2, Math.round(c.clientHeight * s));
+    // resizing a canvas blanks it, so ignore resizes that don't change it (a phone's address bar showing or hiding)
+    if (w === cw && h === ch) return false;
+    cw = w; ch = h;
+    c.width = w; c.height = h;
+    g.viewport(0, 0, w, h);
+    g.uniform2f(ur, w, h);
+    return true;
   };
   size();
 
@@ -113,10 +118,13 @@ function start(c: HTMLCanvasElement, variant: Variant, target: HTMLElement | nul
   const onVis = () => (document.hidden ? stop() : run());
   document.addEventListener('visibilitychange', onVis);
   let rz = 0;
-  const onResize = () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { size(); if (still || !raf) draw(performance.now()); }); };
+  // redraw in the same frame as the resize so the blanked canvas is never shown
+  const onResize = () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { if (size()) draw(performance.now()); }); };
   window.addEventListener('resize', onResize);
 
   draw(t0);
+  // ease the water in over the page's base colour instead of popping in
+  c.animate?.([{ opacity: 0 }, { opacity: getComputedStyle(c).opacity }], { duration: 700, easing: 'ease-out' });
   run();
 
   return () => {
