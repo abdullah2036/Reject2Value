@@ -29,7 +29,7 @@ export function DeviceView({ v }: { v: any }) {
           </linearGradient>
         </defs>
       </svg>
-      <nav aria-label="القائمة" className="rv-nav" style={{ flex: "1 1 250px", boxSizing: "border-box", padding: "28px 18px", background: "radial-gradient(circle at 50% 0%, #1C3F86 0%, #0C1975 45%, #08115A 100%)", color: "#D6E2F5", display: "flex", flexDirection: "column", gap: "6px" }}>
+      <nav aria-label="القائمة" className="rv-nav" style={{ flex: "1 1 250px", boxSizing: "border-box", padding: "28px 18px", background: "linear-gradient(180deg,#040b30 0%,#061451 30%,#08185c 60%,#061048 85%,#040b33 100%)", color: "#D6E2F5", display: "flex", flexDirection: "column", gap: "6px" }}>
         <Link href="/" className="rv-logo" style={{ display: "flex", alignItems: "center", gap: "10px", padding: "0 10px 28px", textDecoration: "none" }}>
           <svg aria-hidden="true" width="30" height="38" viewBox="0 0 64 80" style={{ overflow: "visible" }}>
             <path d="M32 2 C32 2 4 36 4 52 A28 28 0 0 0 60 52 C60 36 32 2 32 2 Z" fill="url(#rvBase)" />
@@ -107,7 +107,7 @@ export function DeviceView({ v }: { v: any }) {
             <span style={{ fontSize: "15px", lineHeight: "1.7", color: "#B8CBEB" }}>إذا تجاوز الفرق ±15٪ تطلب المنصة معايرة جديدة قبل اعتماد أي قراءة</span>
           </section>
         </div>
-        <span style={{ fontSize: "15px", color: "#4A5B78" }}>القراءات في هذا النموذج محاكاة لأغراض العرض، وتصل في المنصة الفعلية من الجهاز مباشرة</span>
+        <span style={{ fontSize: "15px", color: "#4A5B78" }}>قراءات تجريبية لأغراض العرض</span>
         <section className="fx" aria-label="نبض القراءات">
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
             <h2 className="fx-h">نبض القراءات خلال الساعة الأخيرة</h2>
@@ -139,7 +139,7 @@ export function DeviceView({ v }: { v: any }) {
           <span style={{ fontSize: "14px", color: "#7ADBE7", fontWeight: "700" }}>جولة سريعة</span>
           <span style={{ fontFamily: "'Alexandria', sans-serif", fontWeight: "700", fontSize: "20px" }}>قراءات حيّة من المحطة</span>
           <span style={{ fontSize: "16px", lineHeight: "1.75", color: "#D6E2F5" }}>
-            يرسل جهاز القياس قراءات الموصلية والمغنيسيوم والتدفق كل ثانية، وإذا ابتعدت عن نتائج المختبر أكثر من الحد المسموح طلبت المنصة معايرة جديدة
+            قراءات الموصلية والمغنيسيوم والتدفق لحظة بلحظة
           </span>
           <div style={{ display: "flex", gap: "8px" }}>
             <button type="button" onClick={v.okTip} style={{ flex: "1 1 auto", fontFamily: "inherit", fontSize: "16px", fontWeight: "700", height: "44px", border: "0", borderRadius: "12px", background: "#1971E5", color: "#FFFFFF", cursor: "pointer" }}>فهمت</button>

@@ -6,9 +6,9 @@ import { useTour } from '@/components/hooks/useTour';
 import { useCodeBoxes } from '@/components/hooks/useCodeBoxes';
 import { postJson } from '@/components/ui/api';
 
-const base = "font-family: inherit; text-align: right; cursor: pointer; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; ";
-const ON = base + 'background: linear-gradient(180deg, #FFFFFF, #F0FAF8); border: 2px solid #1971E5; box-shadow: 0 16px 34px rgba(25,113,229,0.2);';
-const OFF = base + 'background: #FFFFFF; border: 2px solid #DCE6F7; box-shadow: 0 6px 14px rgba(12,25,117,0.05);';
+const base = "font-family: inherit; text-align: right; cursor: pointer; border-radius: 24px; padding: 30px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; ";
+const ON = base + 'background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(7,221,185,0.08)); border: 2px solid #1971E5; box-shadow: 0 16px 34px rgba(25,113,229,0.2);';
+const OFF = base + 'background: rgba(255,255,255,0.06); border: 2px solid rgba(122,219,231,0.2); box-shadow: none;';
 
 export function SignupClient({ initialRole, initialMode, next }: { initialRole: 'owner' | 'partner'; initialMode: 'signup' | 'login'; next?: string }) {
   const router = useRouter();

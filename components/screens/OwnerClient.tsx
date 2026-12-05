@@ -21,14 +21,6 @@ const RET = ['', 'منخفض', 'متوسط', 'مرتفع'];
 const ION_REF: Record<string, number> = { mg: 8800, ca: 8200, na: 39000, cl: 39000, so4: 39000 };
 const ION_LABEL: Record<string, string> = { mg: 'Mg²⁺', ca: 'Ca²⁺', na: 'Na⁺', cl: 'Cl⁻', so4: 'SO₄²⁻' };
 
-function companies(n: number): string {
-  if (n <= 0) return 'على الشركات المطابقة';
-  if (n === 1) return 'على شركة مطابقة';
-  if (n === 2) return 'على شركتين مطابقتين';
-  if (n <= 10) return `على ${n} شركات مطابقة`;
-  return `على ${n} شركة مطابقة`;
-}
-
 export function OwnerClient({ user, data }: { user: UserVals; data: OwnerData }) {
   const router = useRouter();
   const tour = useTour();
@@ -60,7 +52,6 @@ export function OwnerClient({ user, data }: { user: UserVals; data: OwnerData })
   const done = v >= target;
   const m = a.paths.minerals, ir = a.paths.irrigation;
   const recMinerals = a.recommended === 'minerals';
-  const productWord = recMinerals ? 'المغنيسيوم' : 'مصادر مياه الري';
   const date = new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-arab', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(data.createdAt));
 
   let reqTitle = '', reqSub = '', reqLink: { href: string; label: string } | null = null;
@@ -93,7 +84,7 @@ export function OwnerClient({ user, data }: { user: UserVals; data: OwnerData })
       iCost: { n: ir.cost, label: COST[ir.cost] }, iRet: { n: ir.ret, label: RET[ir.ret] }, iRisk: { n: ir.risk, label: COST[ir.risk] },
     },
     nextTitle: lowNote ? 'ماذا بعد؟' : 'حوّلها إلى فرصة استثمارية',
-    nextText: lowNote ? 'نعرض النتائج بشفافية حتى عندما تكون منخفضة، فالمؤشر موضوعي وليس أداة تسويق' : `نتحقق منها مخبريًا خلال ٣ إلى ٥ أيام، ثم نعرضها دون اسم محطتك ${companies(data.partners)} تبحث عن ${productWord}`,
+    nextText: lowNote ? 'نعرض النتائج بشفافية حتى عندما تكون منخفضة، فالمؤشر موضوعي وليس أداة تسويق' : 'نتحقق منها مخبريًا، ثم نعرضها دون اسم محطتك على الشركات المهتمة',
     canRequest: data.status === 'analyzed' && a.publishable,
     requestLabel: busy ? 'جاري الإرسال…' : error || 'اطلب التحقق والنشر',
     request: async () => {

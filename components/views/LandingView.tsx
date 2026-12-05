@@ -1,465 +1,263 @@
-/* Landing screen: markup and scoped styles; values come from the screen container. */
+/* Landing screen: markup and scoped styles; motion and values come from the screen container. */
 /* eslint-disable */
 import Link from 'next/link';
-import { Fragment } from 'react';
+import { cssText } from '@/components/ui/cssText';
+import { Sea } from '@/components/ui/Sea';
 
-export const landingCss = ".pg-landing{margin:0}\n.pg-landing a{color:#1971E5}.pg-landing a:hover{color:#0C1975}\n.pg-landing .wrapx{max-width:1296px;margin:0 auto;padding-left:max(20px,4vw);padding-right:max(20px,4vw)}\n.pg-landing .sh{margin:0;display:flex;align-items:center;gap:12px;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;font-size:clamp(24px,2.6vw,32px);color:#0A1640}\n.pg-landing .sh::before{content:\"\";width:5px;height:34px;border-radius:3px;background:linear-gradient(180deg,#1971E5,#07DDB9);flex:none}\n.pg-landing .lead2{margin:0;font-size:18px;line-height:1.85;color:#4A5B78;max-width:760px}\n.pg-landing .cardx{background:#fff;border:1px solid #D2DDF3;border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:14px}\n.pg-landing .icx{width:52px;height:52px;border-radius:50%;background:#E8F1FC;display:grid;place-items:center;color:#1766CE;flex:none}\n.pg-landing .btnp{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:10px;background:#1971E5;color:#fff !important;text-decoration:none;font-weight:700;font-size:18px}\n.pg-landing .btnp:hover{background:#1766CE}\n.pg-landing .btno{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:10px;border:1px solid #1971E5;color:#1971E5;text-decoration:none;font-weight:700;font-size:18px;background:#fff}\n.pg-landing .ul2{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:17px;color:#2A3A58}\n.pg-landing .ul2 li{display:flex;gap:10px;align-items:center}\n.pg-landing .ck{width:22px;height:22px;border-radius:50%;background:#DFF9F3;color:#0B8F6E;display:grid;place-items:center;flex:none}\n.pg-landing .nv a{color:#0A1640;text-decoration:none;font-size:17px}.pg-landing .nv a:hover{color:#1971E5}\n/* motion 1 */\n.pg-landing .m1{position:relative;height:460px}\n.pg-landing .m1 .dots{position:absolute;inset:0;background-image:radial-gradient(rgba(122,219,231,.28) 1.4px,transparent 1.7px);background-size:18px 18px;-webkit-mask-image:radial-gradient(closest-side,#000 40%,transparent 100%);mask-image:radial-gradient(closest-side,#000 40%,transparent 100%)}\n.pg-landing .m1 .drop{position:absolute;left:50%;top:0;width:64px;height:80px;margin-left:-32px;animation:m1f 7s infinite cubic-bezier(.55,0,1,.45);filter:drop-shadow(0 12px 18px rgba(0,0,0,.35))}\n.pg-landing .m1 .rip{position:absolute;left:50%;top:62%;width:60px;height:20px;margin:-10px 0 0 -30px;border:2px solid #7ADBE7;border-radius:50%;opacity:0;animation:m1r 7s infinite}\n.pg-landing .m1 .rip.b{animation-delay:.25s}\n.pg-landing .m1 .ion{position:absolute;left:50%;top:62%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;display:grid;place-items:center;font-family:'Alexandria',sans-serif;font-weight:700;font-size:20px;color:#0C1975;opacity:0;animation:m1i 7s infinite;box-shadow:0 10px 30px rgba(0,0,0,.25)}\n.pg-landing .m1 .mg{background:#7ADBE7;--tx:-160px;--ty:-100px}.pg-landing .m1 .ca{background:#3FBFFF;--tx:0px;--ty:-160px}.pg-landing .m1 .na{background:#07DDB9;--tx:160px;--ty:-100px}\n.pg-landing .m1 .ring{position:absolute;left:50%;top:52%;width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;background:conic-gradient(#3FBFFF 0 41%,#07DDB9 41% 82%,rgba(255,255,255,.12) 82% 100%);display:grid;place-items:center;opacity:0;animation:m1g 7s infinite;box-shadow:0 0 60px rgba(63,191,255,.35)}\n.pg-landing .m1 .ring div{width:196px;height:196px;border-radius:50%;background:#0C1975;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}\n.pg-landing .m1 .ring b{font-family:'Alexandria',sans-serif;font-weight:800;font-size:66px;line-height:1}\n.pg-landing .m1 .ring span{font-size:15px;color:#B8CBEB;margin-top:6px}\n@keyframes m1f{0%{transform:translateY(-70px);opacity:0}8%{opacity:1}22%{transform:translateY(240px);opacity:1}24%,100%{transform:translateY(240px);opacity:0}}\n@keyframes m1r{0%,22%{opacity:0;transform:scale(1)}24%{opacity:1}44%{opacity:0;transform:scale(5)}100%{opacity:0}}\n@keyframes m1i{0%,24%{opacity:0;transform:scale(.3)}34%{opacity:1;transform:translate(var(--tx),var(--ty)) scale(1)}56%{opacity:1;transform:translate(var(--tx),var(--ty)) scale(1)}66%,100%{opacity:0;transform:translate(0,-30px) scale(.4)}}\n@keyframes m1g{0%,62%{opacity:0;transform:scale(.6) rotate(-90deg)}72%,93%{opacity:1;transform:none}100%{opacity:0}}\n/* motion 2 */\n.pg-landing .sw{position:relative;display:inline-block;height:1.35em;min-width:6.5em;vertical-align:bottom}\n.pg-landing .sw span{position:absolute;inset:-.14em 0 -.32em 0;padding:.14em 0 .32em;white-space:nowrap;opacity:0;animation:m2 12.5s infinite;background:linear-gradient(90deg,#07DDB9,#7ADBE7);-webkit-background-clip:text;background-clip:text;color:transparent}\n.pg-landing .sw span:nth-child(2){animation-delay:2.5s}.pg-landing .sw span:nth-child(3){animation-delay:5s}.pg-landing .sw span:nth-child(4){animation-delay:7.5s}.pg-landing .sw span:nth-child(5){animation-delay:10s}\n.pg-landing .sw span:nth-child(1){background:linear-gradient(180deg,#FFE7A8,#E8B04B);-webkit-background-clip:text;background-clip:text}\n@keyframes m2{0%{opacity:0;clip-path:inset(0 0 0 100%);filter:blur(6px)}4%{opacity:1;clip-path:inset(0);filter:none}17%{opacity:1;transform:none}20%,100%{opacity:0;transform:translateY(-12px);filter:blur(4px)}}\n.pg-landing .shine{padding-block:.12em;background:linear-gradient(90deg,#B8E9F7,#fff,#B8E9F7);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 6s linear infinite}\n@keyframes shine{to{background-position:-200% 0}}\n/* motion 4 */\n.pg-landing .m4{display:grid;grid-template-columns:repeat(16,16px);gap:9px}\n.pg-landing .m4 i{width:16px;height:16px;border-radius:50%;background:#D2DDF3;animation:m4 6.5s infinite}\n@keyframes m4{0%,8%{background:#D2DDF3;transform:none;box-shadow:none}22%{background:#3FBFFF}46%{background:#07DDB9;transform:scale(1.12)}70%,90%{background:#E8B04B;box-shadow:0 0 8px rgba(232,176,75,.6)}100%{background:#D2DDF3}}\n@media (max-width:760px){.pg-landing .rv-links{display:none !important}.pg-landing .m1{height:360px}.pg-landing .m1 .ring{transform:scale(.8)}.pg-landing .m4{grid-template-columns:repeat(10,14px);gap:7px}.pg-landing .m4 i{width:14px;height:14px}}\n@media (prefers-reduced-motion:reduce){.pg-landing .m1 *,.pg-landing .sw span,.pg-landing .m4 i,.pg-landing .shine{animation-duration:0s !important;animation-iteration-count:1 !important}.pg-landing .sw span:first-child{animation:none !important;opacity:1}}";
+/** The opening shape of the morph (the drop), as drawn before the first station change. */
+export const DROP_D = 'M200 40 C200 40 90 180 90 250 A110 110 0 0 0 310 250 C310 180 200 40 200 40 Z';
+
+export const landingCss = ".pg-landing{margin:0;background:#030822}\n.pg-landing a{color:#7ADBE7}.pg-landing a:hover{color:#fff}\n.pg-landing.rv{font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;color:#fff;overflow:hidden;background:linear-gradient(180deg,#040b30 0%,#061451 18%,#08185c 36%,#071552 54%,#061048 72%,#040b33 88%,#03092a 100%)}\n.pg-landing .wrap{max-width:1296px;margin:0 auto;padding-left:max(20px,4vw);padding-right:max(20px,4vw)}\n.pg-landing .nav{position:absolute;top:0;left:0;right:0;z-index:20}\n.pg-landing .nav-in{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:22px}\n.pg-landing .nav-links{display:flex;gap:30px;font-size:16px}\n.pg-landing .nav-links a{color:#C9D8F2;text-decoration:none}.pg-landing .nav-links a:hover{color:#fff}\n/* hero ocean */\n.pg-landing .hero{min-height:900px;overflow:hidden;background:transparent}\n.pg-landing .ocean{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 62%,transparent 100%)}\n.pg-landing .caust-fallback{position:absolute;inset:0;z-index:0;background:radial-gradient(circle at 50% 30%,#1356bd,#06164f 60%,#02061a)}\n.pg-landing .hero .rise{z-index:2}\n.pg-landing .hero-in{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}\n.pg-landing .hero-t{font-size:clamp(64px,11.2vw,168px) !important;line-height:1.05 !important;max-width:6em;text-shadow:0 12px 70px rgba(2,6,26,.55)}\n.pg-landing .hero .lead{color:#E3EEFF;text-shadow:0 4px 24px rgba(2,6,26,.8);font-size:clamp(17px,1.8vw,23px)}\n/* hero */\n.pg-landing .s1{position:relative;min-height:900px;padding-block:120px 150px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 58%,rgba(40,90,210,.45) 0,rgba(20,50,150,.18) 34%,transparent 62%)}\n.pg-landing .title{margin:0;font-family:'Alexandria',sans-serif;font-weight:800;font-size:clamp(44px,7.4vw,108px);line-height:1.15;letter-spacing:-.01em;text-wrap:balance}\n.pg-landing .title span{background:linear-gradient(90deg,#07DDB9,#3FBFFF 25%,#7ADBE7 50%,#3FBFFF 75%,#07DDB9);-webkit-background-clip:text;background-clip:text;color:transparent}\n.pg-landing .lead{margin:0;font-size:clamp(16px,1.5vw,20px);line-height:1.9;color:#AFC3E6;max-width:640px;text-wrap:balance}\n/* motion */\n.pg-landing .title span{background-size:200% 100%;animation:shine 6s linear infinite}\n@keyframes shine{from{background-position:0 0}to{background-position:200% 0}}\n.pg-landing .rev{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}\n.pg-landing .rev.on{opacity:1;transform:none}\n.pg-landing .score{animation:breathe 3.2s ease-in-out infinite}\n@keyframes breathe{50%{box-shadow:0 0 140px rgba(63,191,255,.55)}}\n.pg-landing .conv{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#7ADBE7;box-shadow:0 0 12px 3px rgba(122,219,231,.7);animation:conv 3s cubic-bezier(.5,0,.2,1) infinite;opacity:0}\n@keyframes conv{0%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.4)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(0,0) scale(.3)}}\n/* reset gradient-span rules for word spans */\n.pg-landing .title .bw,.pg-landing .h3.end .kw{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit;padding:0;margin:0;line-height:inherit}\n.pg-landing .title .bw{animation:bwIn 1.8s cubic-bezier(.2,.7,.2,1) forwards}\n.pg-landing .h3.end .kw{animation:none}\n.pg-landing .h3.end .kw.grad>span{background:linear-gradient(90deg,#07DDB9,#3FBFFF 25%,#7ADBE7 50%,#3FBFFF 75%,#07DDB9);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}\n/* blurry words */\n.pg-landing .bw{display:inline-block;opacity:0;filter:blur(18px);transform:translateY(22px) scale(1.04);animation:bwIn 1.8s cubic-bezier(.2,.7,.2,1) forwards}\n.pg-landing .bw.sm{filter:blur(10px);transform:translateY(10px);animation-duration:1.4s}\n@keyframes bwIn{to{opacity:1;filter:blur(0);transform:none}}\n/* morph section */\n.pg-landing .morph-sec{display:flex;align-items:center;gap:clamp(24px,5vw,80px);margin-top:70px;min-height:460px}\n.pg-landing .mtxt{flex:1 1 0;min-width:0;position:relative;min-height:330px}\n.pg-landing .tx{position:absolute;inset:0 0 auto 0;opacity:0;filter:blur(12px);transform:translateY(18px);transition:opacity 1s ease,filter 1s ease,transform 1s cubic-bezier(.2,.7,.2,1);pointer-events:none}\n.pg-landing .tx.on{opacity:1;filter:blur(0);transform:none;transition-delay:.45s}\n.pg-landing .tx small{display:block;font-size:16px;color:#7ADBE7;letter-spacing:.04em}\n.pg-landing .tx.gold small{color:#E8B04B}\n.pg-landing .tx b{display:block;font-family:'Alexandria',sans-serif;font-weight:800;font-size:clamp(38px,4.6vw,64px);line-height:1.2;margin:10px 0 16px}\n.pg-landing .tx p{margin:0;font-size:clamp(19px,1.8vw,24px);line-height:1.9;color:#D6E6FF;max-width:520px}\n.pg-landing .tx mark{color:#fff;background:linear-gradient(90deg,rgba(232,176,75,.55),rgba(232,176,75,.55)) no-repeat 100% 88%/0% 38%;padding:0 4px;transition:background-size 1.3s cubic-bezier(.3,.7,.2,1)}\n.pg-landing .tx.on mark{background-size:100% 38%;transition-delay:1.4s}\n.pg-landing .pills{position:absolute;bottom:0;right:0;display:flex;gap:18px}\n.pg-landing .pill{appearance:none;border:0;padding:0;width:120px;min-height:52px;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:10px;font:600 15px 'IBM Plex Sans Arabic',sans-serif;color:rgba(255,255,255,.45);text-align:right;transition:color .4s}\n.pg-landing .pill.on{color:#fff}\n.pg-landing .pill:hover{color:#BFF4FF}\n.pg-landing .pill i{display:block;width:100%;height:5px;border-radius:5px;background:linear-gradient(270deg,#7ADBE7 var(--f,0%),rgba(255,255,255,.2) var(--f,0%))}\n.pg-landing .pill:focus-visible{outline:2px solid #E8B04B;outline-offset:2px;border-radius:6px}\n.pg-landing .mshape{flex:0 1 460px;min-width:0;position:relative}\n.pg-landing .arrowb{position:absolute;top:50%;width:56px;height:56px;margin-top:-28px;padding:0;border-radius:50%;appearance:none;border:1px solid rgba(122,219,231,.35);background:rgba(4,11,48,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);cursor:pointer;display:grid;place-items:center;z-index:3;transition:background .3s,border-color .3s,transform .3s}\n.pg-landing .arrowb:hover{background:rgba(25,113,229,.4);border-color:#7ADBE7;transform:scale(1.06)}\n.pg-landing .arrowb:focus-visible{outline:2px solid #E8B04B;outline-offset:3px}\n.pg-landing .arrowb.nx{left:-8px}.pg-landing .arrowb.pv{right:-8px}\n.pg-landing .mshape .arrowb svg{display:block;width:46px;height:46px;transform:rotate(-90deg);overflow:visible}\n.pg-landing .nr-bg{fill:none;stroke:rgba(255,255,255,.18);stroke-width:4}\n.pg-landing .nr-fg{fill:none;stroke:#7ADBE7;stroke-width:4;stroke-linecap:round;stroke-dasharray:1 1}\n.pg-landing .nr-ar{fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;transform:rotate(90deg);transform-origin:32px 32px}\n.pg-landing .mshape svg{display:block;width:100%;height:auto;overflow:visible}\n.pg-landing .shp{filter:drop-shadow(0 0 40px rgba(63,191,255,.45))}\n.pg-landing .det{transition:opacity .8s ease}\n/* minerals 3D stack */\n.pg-landing .fan{perspective:1300px}\n/* kinetic final */\n.pg-landing .kin .kw{display:inline-block;opacity:0;filter:blur(14px);transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.6);transition:opacity 1.4s ease,filter 1.4s ease,transform 1.6s cubic-bezier(.16,.84,.24,1)}\n.pg-landing .kin.on .kw{opacity:1;filter:blur(0);transform:none}\n.pg-landing .kw.grad>span{background:linear-gradient(90deg,#07DDB9,#3FBFFF 25%,#7ADBE7 50%,#3FBFFF 75%,#07DDB9);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite;display:inline-block;padding:.06em .04em .26em;margin-bottom:-.2em;line-height:1.25}\n.pg-landing .s4{position:relative;background:transparent;padding-block:110px 90px;text-align:center;overflow:hidden}\n.pg-landing .s4 .eyb{font-size:16px;color:#7ADBE7;letter-spacing:.04em}\n.pg-landing .s4 h2{margin:22px 0 0;font-family:'Alexandria',sans-serif;font-weight:800;font-size:clamp(34px,5vw,68px);line-height:1.2}\n.pg-landing .fan{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,1.6vw,22px);margin:56px auto 0;max-width:1060px}\n.pg-landing .mc{position:relative;flex:0 1 190px;min-width:0;aspect-ratio:.74;container-type:inline-size;transform:translateX(calc(var(--k) * -1 * (min(190px,17vw) + 22px))) translateY(calc(var(--a) * -14px)) translateZ(calc(var(--a) * -90px)) rotateX(22deg);opacity:0;transition:transform 1.7s cubic-bezier(.22,.8,.25,1),opacity .9s ease}\n.pg-landing .mc.mid{transform:translateY(30px) rotateX(22deg)}\n.pg-landing .fan.on .mc{opacity:1;transform:none}\n.pg-landing .mc .face{display:flex;width:100%;height:100%;box-sizing:border-box;border-radius:12cqw;padding:10cqw 10cqw 11cqw;display:flex;flex-direction:column;justify-content:space-between;text-align:right;color:#fff;box-shadow:0 30px 60px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.18);transition:transform .35s ease}\n.pg-landing .mc .z,.pg-landing .mc .sy,.pg-landing .mc .nm{display:block}\n.pg-landing .mc .z{font-family:'Alexandria',sans-serif;font-size:9cqw;opacity:.7;direction:ltr;text-align:left}\n.pg-landing .mc .sy{font-family:'Alexandria',sans-serif;font-weight:800;font-size:34cqw;line-height:1;direction:ltr;text-align:left;margin-top:auto;margin-bottom:6cqw}\n.pg-landing .mc .nm{font-size:11cqw;font-weight:700;padding-top:6cqw;border-top:1px solid rgba(255,255,255,.25)}\n.pg-landing .mc.mid{z-index:3}.pg-landing .mc.mid .face{box-shadow:0 40px 90px rgba(25,113,229,.55)}\n.pg-landing button.mc{appearance:none;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit;perspective:1000px}\n.pg-landing button.mc:focus-visible{outline:2px solid #E8B04B;outline-offset:6px;border-radius:14px}\n.pg-landing .flip{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.7,.2,1)}\n.pg-landing .mc.z2{z-index:2}\n.pg-landing .mc.fl,.pg-landing .mc.fl.z2{z-index:6}\n.pg-landing .mc.fl .flip{transform:rotateY(180deg)}\n@media (hover:hover){.pg-landing .fan.on .mc:hover{z-index:6}.pg-landing .mc:hover .flip{transform:rotateY(180deg)}}\n.pg-landing .face,.pg-landing .back{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}\n.pg-landing .back{text-align:center !important;align-items:center;transform:rotateY(180deg);border-radius:12cqw;padding:10cqw;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;text-align:right;background:#F5F8FD;color:#0C1975;box-shadow:0 30px 60px rgba(0,0,0,.45);border:2px solid #E8B04B}\n.pg-landing .back small{font-size:9cqw;color:#1766CE;font-weight:600}\n.pg-landing .back b{text-wrap:balance;font-size:10.5cqw;line-height:1.35;font-weight:800}\n.pg-landing .back .sy2{font-family:'Alexandria',sans-serif;font-weight:800;font-size:17cqw;direction:ltr;text-align:center;color:#1971E5}\n.pg-landing .tap{margin-top:22px;font-size:clamp(17px,1.6vw,20px);color:#7ADBE7}\n.pg-landing .s4 .s4-sub{margin:22px auto 0}\n.pg-landing .s4 p{margin:46px auto 0;max-width:680px;font-size:clamp(18px,1.9vw,23px);line-height:1.9;color:#AFC3E6;text-wrap:balance}\n.pg-landing .hint{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:14px;color:#8FA6D2;margin-top:90px}\n.pg-landing .mouse{width:24px;height:38px;border:1.5px solid #8FA6D2;border-radius:13px;position:relative}\n.pg-landing .mouse::after{content:\"\";position:absolute;left:50%;top:8px;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:#7ADBE7;animation:wheel 1.8s ease-in-out infinite}\n@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}\n/* under the surface */\n.pg-landing .s2{position:relative;background:transparent;padding-block:40px 120px}\n.pg-landing .say{margin:46px auto 0;text-align:center;font-size:clamp(22px,2.6vw,36px);font-weight:700;line-height:1.6;max-width:760px;text-wrap:balance}\n.pg-landing .s2{overflow:hidden}\n.pg-landing .deepsea{position:absolute;inset:0;width:100%;height:100%;z-index:0;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 28%,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 28%,#000 72%,transparent 100%);opacity:.85}\n.pg-landing .s2 .rise{z-index:2}\n@media (max-width:760px){.pg-landing .pills{gap:10px}.pg-landing .pill{width:96px;font-size:13px;text-align:center}.pg-landing .mtxt{min-height:330px}.pg-landing .morph-sec{flex-direction:column-reverse;margin-top:40px;gap:10px;min-height:0}.pg-landing .mshape{flex:none;width:72%;max-width:300px}.pg-landing .mtxt{width:100%;min-height:290px}.pg-landing .pills{right:auto;left:50%;transform:translateX(-50%)}.pg-landing .tx{text-align:center}.pg-landing .tx p{margin-inline:auto}}\n.pg-landing .rise{position:absolute;bottom:0;width:6px;height:6px;border-radius:50%;background:#7ADBE7;box-shadow:0 0 14px 3px rgba(122,219,231,.6);animation:rise 9s linear infinite;opacity:0}\n@keyframes rise{0%{transform:translateY(0);opacity:0}10%{opacity:1}100%{transform:translateY(-900px);opacity:0}}\n/* final */\n.pg-landing .s3{position:relative;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:28px;padding-block:100px 56px;background:radial-gradient(circle at 50% 40%,rgba(30,70,190,.35) 0,rgba(15,40,128,.15) 36%,transparent 62%)}\n.pg-landing .score{position:relative;width:360px;height:360px;max-width:86vw;max-height:86vw;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 90px rgba(63,191,255,.35)}\n.pg-landing .score-in{width:84%;height:84%;border-radius:50%;background:#071146;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}\n.pg-landing .score-in .num{display:block;color:#fff;font-family:'Alexandria',sans-serif;font-weight:800;font-size:152px;line-height:.9;letter-spacing:-.05em}\n.pg-landing .score-in .lbl{font-size:18px;color:#7ADBE7;letter-spacing:.06em}\n.pg-landing .h3{margin:0;font-family:'Alexandria',sans-serif;font-weight:800;font-size:clamp(34px,4.6vw,64px);line-height:1.25;text-wrap:balance}\n.pg-landing .h3.end{font-size:clamp(34px,4.6vw,66px);line-height:1.3}\n.pg-landing .h3.end span,.pg-landing .title span{display:inline-block;padding:.06em .04em .26em;margin-bottom:-.2em;line-height:1.25}\n.pg-landing .h3.end span{background:linear-gradient(90deg,#07DDB9,#3FBFFF 25%,#7ADBE7 50%,#3FBFFF 75%,#07DDB9);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}\n.pg-landing .cta-row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:8px}\n.pg-landing .cta{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:999px;font-size:17px;font-weight:700;text-decoration:none}\n.pg-landing .cta.p{background:#E8B04B;color:#0C1975;box-shadow:0 0 0 0 rgba(232,176,75,.5);animation:pulse 2.2s infinite}\n.pg-landing .cta.p:hover{color:#0C1975;filter:brightness(1.06)}\n.pg-landing .cta.s{border:1.5px solid rgba(255,255,255,.45);color:#fff}\n.pg-landing .cta.s:hover{background:rgba(255,255,255,.08);color:#fff}\n@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(232,176,75,.5)}100%{box-shadow:0 0 0 18px rgba(232,176,75,0)}}\n.pg-landing .fine{font-size:13.5px;color:#7F95C2}\n.pg-landing .foot{border-top:1px solid rgba(255,255,255,.08);padding-block:24px;font-size:14px;color:#7F95C2;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}\n@media (max-width:560px){\n .pg-landing .mc,.pg-landing .mc.mid{transform:translateY(40px) rotateX(18deg)}\n .pg-landing .fan{flex-wrap:wrap;max-width:330px;row-gap:12px}\n .pg-landing .mc{flex:0 0 calc((100% - 24px) / 3)}\n .pg-landing .mc.e-K{order:0 !important}.pg-landing .mc.e-Mg{order:1 !important}.pg-landing .mc.e-Na{order:2 !important}.pg-landing .mc.e-Ca{order:3 !important}.pg-landing .mc.e-Li{order:4 !important}\n}\n@media (max-width:760px){\n .pg-landing .nav-links{display:none}\n .pg-landing .s1{min-height:760px;padding-block:110px 120px}\n .pg-landing .s3{min-height:0;padding-block:80px 40px}\n .pg-landing .cta{flex:1 1 0;min-width:140px;padding:0 14px;font-size:16px;white-space:nowrap}\n .pg-landing .score{width:290px;height:290px}\n .pg-landing .score-in .num{font-size:120px}\n .pg-landing .cta-row{width:100%;max-width:400px;flex-direction:row;flex-wrap:nowrap;align-self:center}\n}\n@property --f{syntax:\"<percentage>\";inherits:false;initial-value:0%}\n.pg-landing .pill i.run{animation:pf 4.4s linear forwards}@keyframes pf{from{--f:0%}to{--f:100%}}\n.pg-landing .nr-fg.run{animation:nr 4.4s linear forwards}@keyframes nr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}\n.pg-landing .score{animation:none}\n.pg-landing .score::after{content:\"\";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 140px rgba(63,191,255,.55);opacity:0;animation:breatheO 3.2s ease-in-out infinite;pointer-events:none}@keyframes breatheO{50%{opacity:1}}\n@media (prefers-reduced-motion:reduce){.pg-landing .bw,.pg-landing .title .bw{animation:none;opacity:1;filter:none;transform:none}.pg-landing .rise,.pg-landing .conv,.pg-landing .score::after,.pg-landing .cta.p,.pg-landing .mouse::after,.pg-landing .pill i.run,.pg-landing .nr-fg.run{animation:none}.pg-landing .kin .kw,.pg-landing .tx,.pg-landing .mc,.pg-landing .rev{transition:none}}";
 
 export function LandingView({ v }: { v: any }) {
   return (
     <>
       {landingCss && <style href="pg-landing" precedence="medium">{landingCss}</style>}
-      <div className="pg-landing" dir="rtl" style={{ background: "#FFFFFF", color: "#0A1640", fontFamily: "'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif", fontVariantNumeric: "tabular-nums" }}>
-      <svg aria-hidden="true" width="0" height="0" style={{ position: "absolute" }}>
-        <defs>
-          <linearGradient id="rvBase" x1="0.2" y1="0" x2="0.6" y2="1">
-            <stop offset="0" stopColor="#7ADBE7" />
-            <stop offset="0.35" stopColor="#3FBFFF" />
-            <stop offset="0.7" stopColor="#1971E5" />
-            <stop offset="1" stopColor="#07DDB9" />
-          </linearGradient>
-          <radialGradient id="rvGloss" cx="0.32" cy="0.42" r="0.45">
-            <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.55" />
-            <stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-      </svg>
-      <header style={{ background: "#fff", borderBottom: "1px solid #E5EAF3", position: "relative", zIndex: "2" }}>
-        <nav aria-label="الرئيسية" className="wrapx nv" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "20px", flexWrap: "wrap", paddingBlock: "14px" }}>
-          <Link href="/" style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-            <svg aria-hidden="true" width="30" height="38" viewBox="0 0 64 80" style={{ overflow: "visible" }}>
-              <path d="M32 2 C32 2 4 36 4 52 A28 28 0 0 0 60 52 C60 36 32 2 32 2 Z" fill="url(#rvBase)" />
-              <path d="M32 2 C32 2 4 36 4 52 A28 28 0 0 0 60 52 C60 36 32 2 32 2 Z" fill="url(#rvGloss)" />
-              <path d="M42 27 L43.3 32.7 L49 34 L43.3 35.3 L42 41 L40.7 35.3 L35 34 L40.7 32.7 Z" fill="#FFF3D1" />
+      <div className="pg-landing rv" dir="rtl">
+      <header className="nav">
+        <nav className="wrap nav-in" aria-label="الرئيسية">
+          <Link href="/" style={{ display: "flex", alignItems: "center", gap: "10px", textDecoration: "none" }}>
+            <svg width="26" height="33" viewBox="0 0 64 80" aria-hidden="true">
+              <defs>
+                <linearGradient id="lgN" x1="0.2" y1="0" x2="0.6" y2="1">
+                  <stop offset="0" stopColor="#7ADBE7" />
+                  <stop offset="0.35" stopColor="#3FBFFF" />
+                  <stop offset="0.7" stopColor="#1971E5" />
+                  <stop offset="1" stopColor="#07DDB9" />
+                </linearGradient>
+              </defs>
+              <path d="M32 2 C32 2 4 36 4 52 A28 28 0 0 0 60 52 C60 36 32 2 32 2 Z" fill="url(#lgN)" />
             </svg>
-            <span dir="ltr" style={{ fontFamily: "'Alexandria',sans-serif", fontWeight: "700", fontSize: "20px", letterSpacing: ".04em", color: "#0C1975" }}>REJECT<span style={{ color: "#E8B04B" }}>2</span>VALUE</span>
+            <span dir="ltr" style={{ fontFamily: "'Alexandria',sans-serif", fontWeight: "700", fontSize: "19px", color: "#fff" }}>REJECT<span style={{ color: "#E8B04B" }}>2</span>VALUE</span>
           </Link>
-          <div className="rv-links" style={{ display: "flex", gap: "28px", flexWrap: "wrap" }}>
-            <a href="#who">عن المنصة</a>
-            <a href="#how">كيف تعمل</a>
+          <div className="nav-links">
             <Link href="/rvi">كيف نحسب RVI</Link>
             <Link href="/market">سوق الفرص</Link>
             <Link href="/pricing">الأسعار</Link>
           </div>
-          <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
-            <Link href="/signup?mode=login" className="btno" style={{ height: "42px", padding: "0 18px", fontSize: "17px" }}>دخول</Link>
-            <Link href="/signup" className="btnp" style={{ height: "42px", padding: "0 18px", fontSize: "17px" }}>ابدأ الآن</Link>
-          </div>
         </nav>
       </header>
-      <section style={{ position: "relative", overflow: "hidden", background: "linear-gradient(120deg,#0C1975 0%,#1C3F86 62%,#1766CE 100%)", color: "#fff" }}>
-        <div aria-hidden="true" style={{ position: "absolute", inset: "0", backgroundImage: "radial-gradient(rgba(122,219,231,.22) 1.4px,transparent 1.7px)", backgroundSize: "18px 18px", WebkitMaskImage: "linear-gradient(270deg,#000 0%,transparent 60%)", maskImage: "linear-gradient(270deg,#000 0%,transparent 60%)" }} />
-        <div className="wrapx" style={{ position: "relative", paddingBlock: "64px 120px", display: "flex", flexWrap: "wrap", gap: "40px", alignItems: "center" }}>
-          <div style={{ flex: "1 1 520px", minWidth: "0", display: "flex", flexDirection: "column", gap: "22px" }}>
-            <span style={{ alignSelf: "flex-start", display: "flex", alignItems: "center", gap: "8px", fontSize: "16px", padding: "7px 14px", borderRadius: "999px", background: "rgba(255,255,255,.08)", border: "1px solid rgba(255,255,255,.2)", color: "#D6E4FA" }}>
-              <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#07DDB9", boxShadow: "0 0 8px #07DDB9" }} />
-              منصة استثمارية لرجيع محطات التحلية
-            </span>
-            <h1 style={{ margin: "0", fontFamily: "'Alexandria',sans-serif", fontWeight: "800", fontSize: "clamp(42px,5.6vw,78px)", lineHeight: "1.3" }}>
-              <span className="shine">نحوّل الرجيع</span>
-              <br />
-              {"إلى "}
-              <span className="sw">
-                <span>قيمة</span>
-                <span>مغنيسيوم</span>
-                <span>كالسيوم</span>
-                <span>ملح صناعي</span>
-                <span>مياه ري</span>
-              </span>
-            </h1>
-            <p style={{ margin: "0", maxWidth: "560px", fontSize: "19px", lineHeight: "1.85", color: "#C9D8F2" }}>
-              نقيس قيمة رجيع محطتك بمؤشر RVI، ونوثّقها مخبريًا، ونعرضها على الشركات والمستثمرين دون الإفصاح عن اسم محطتك، فالاسم لا يظهر إلا بموافقتك
-            </p>
-            <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
-              <Link href="/signup" style={{ display: "inline-flex", alignItems: "center", height: "54px", padding: "0 28px", borderRadius: "12px", background: "linear-gradient(270deg,#3FBFFF,#07DDB9)", color: "#0C1975", textDecoration: "none", fontWeight: "700", fontSize: "19px" }}>سجّل محطتك</Link>
-              <Link href="/market" style={{ display: "inline-flex", alignItems: "center", height: "54px", padding: "0 28px", borderRadius: "12px", border: "1px solid rgba(255,255,255,.35)", color: "#fff", textDecoration: "none", fontWeight: "600", fontSize: "19px" }}>تصفّح الفرص</Link>
-            </div>
-          </div>
-          <div className="m1" aria-hidden="true" style={{ flex: "1 1 380px", minWidth: "0" }}>
-            <div className="dots" />
-            <svg className="drop" viewBox="0 0 64 80" style={{ overflow: "visible" }}>
-              <path d="M32 2 C32 2 4 36 4 52 A28 28 0 0 0 60 52 C60 36 32 2 32 2 Z" fill="url(#rvBase)" />
-              <path d="M32 2 C32 2 4 36 4 52 A28 28 0 0 0 60 52 C60 36 32 2 32 2 Z" fill="url(#rvGloss)" />
-              <path d="M42 27 L43.3 32.7 L49 34 L43.3 35.3 L42 41 L40.7 35.3 L35 34 L40.7 32.7 Z" fill="#FFF3D1" />
-            </svg>
-            <div className="rip" />
-            <div className="rip b" />
-            <div className="ion mg" dir="ltr">Mg²⁺</div>
-            <div className="ion ca" dir="ltr">Ca²⁺</div>
-            <div className="ion na" dir="ltr">Na⁺</div>
-            <div className="ring"><div><b>82</b><span>مؤشر قيمة الرجيع</span></div></div>
-          </div>
-        </div>
-        <svg aria-hidden="true" viewBox="0 0 1440 80" preserveAspectRatio="none" style={{ position: "absolute", bottom: "-1px", left: "0", width: "100%", height: "80px" }}>
-          <path d="M0 46 C260 10 520 80 780 40 C1040 4 1240 60 1440 30 L1440 80 L0 80 Z" fill="#3FBFFF" opacity=".4" />
-          <path d="M0 58 C280 30 560 86 840 54 C1080 28 1260 70 1440 48 L1440 80 L0 80 Z" fill="#FFFFFF" />
-        </svg>
-      </section>
-      <section id="who" className="wrapx" style={{ paddingBlock: "56px 32px", display: "flex", flexDirection: "column", gap: "26px" }}>
-        <h2 className="sh">منصة واحدة لثلاثة أطراف</h2>
-        <p className="lead2">لكل طرف مساره الخاص، ونحن في المنتصف نضمن الدقة والسرية حتى إتمام الصفقة</p>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))", gap: "18px", alignItems: "stretch" }}>
-          <article className="cardx">
-            <span className="icx">
-              <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M3 21h18M5 21V9l5 3V9l5 3V5h4v16" /></svg>
-            </span>
-            <h3 style={{ margin: "0", fontSize: "22px", fontWeight: "700" }}>صاحب الرجيع</h3>
-            <p style={{ margin: "0", fontSize: "17px", lineHeight: "1.8", color: "#4A5B78" }}>محطات التحلية والمصانع: اعرف قيمة رجيعك، واستقبل عروض الشراكة دون الكشف عن هويتك</p>
-            <ul className="ul2">
-              <li>
-                <span className="ck">
-                  <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12l5 5 9-10" /></svg>
-                </span>
-                مؤشر RVI لكل عيّنة
-              </li>
-              <li>
-                <span className="ck">
-                  <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12l5 5 9-10" /></svg>
-                </span>
-                قرار واضح لأفضل استخدام للرجيع
-              </li>
-              <li>
-                <span className="ck">
-                  <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12l5 5 9-10" /></svg>
-                </span>
-                عروض من شركات مطابقة
-              </li>
-            </ul>
-            <Link href="/signup" className="btnp" style={{ marginTop: "auto" }}>سجّل محطتك</Link>
-          </article>
-          <article className="cardx" style={{ background: "linear-gradient(140deg,#0C1975,#1C3F86)", borderColor: "#0C1975", color: "#fff" }}>
-            <span className="icx" style={{ background: "rgba(255,255,255,.1)" }}>
-              <svg aria-hidden="true" width="24" height="30" viewBox="0 0 64 80" style={{ overflow: "visible" }}>
-                <path d="M32 2 C32 2 4 36 4 52 A28 28 0 0 0 60 52 C60 36 32 2 32 2 Z" fill="url(#rvBase)" />
-                <path d="M32 2 C32 2 4 36 4 52 A28 28 0 0 0 60 52 C60 36 32 2 32 2 Z" fill="url(#rvGloss)" />
-                <path d="M42 27 L43.3 32.7 L49 34 L43.3 35.3 L42 41 L40.7 35.3 L35 34 L40.7 32.7 Z" fill="#FFF3D1" />
-              </svg>
-            </span>
-            <h3 style={{ margin: "0", fontSize: "22px", fontWeight: "700" }}>Reject2Value · الوسيط</h3>
-            <p style={{ margin: "0", fontSize: "17px", lineHeight: "1.8", color: "#C9D8F2" }}>نتحقق من كل عيّنة مخبريًا، ونطابقها مع الشريك الأنسب، ونحمي السرية حتى إتمام الصفقة</p>
-            <ul className="ul2" style={{ color: "#E3ECFA" }}>
-              <li>
-                <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#07DDB9" }} />
-                تحقق مخبري قبل أي نشر
-              </li>
-              <li>
-                <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#3FBFFF" }} />
-                مطابقة ذكية بين الطرفين
-              </li>
-              <li>
-                <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#E8B04B" }} />
-                عمولة عند إتمام الصفقة فقط
-              </li>
-            </ul>
-          </article>
-          <article className="cardx">
-            <span className="icx">
-              <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4M8 11h6M11 8v6" /></svg>
-            </span>
-            <h3 style={{ margin: "0", fontSize: "22px", fontWeight: "700" }}>الشركات والمستثمرون</h3>
-            <p style={{ margin: "0", fontSize: "17px", lineHeight: "1.8", color: "#4A5B78" }}>
-              شركات الصناعة والكيماويات والجهات الزراعية والمستثمرون: تصفّح فرصًا موثّقة واختر ما يناسبك
-            </p>
-            <ul className="ul2">
-              <li>
-                <span className="ck">
-                  <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12l5 5 9-10" /></svg>
-                </span>
-                فلترة بالمادة والمنطقة والكمية
-              </li>
-              <li>
-                <span className="ck">
-                  <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12l5 5 9-10" /></svg>
-                </span>
-                أرقام موثّقة مخبريًا
-              </li>
-              <li>
-                <span className="ck">
-                  <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12l5 5 9-10" /></svg>
-                </span>
-                بطاقة فرصة جاهزة للتحميل
-              </li>
-            </ul>
-            <Link href="/market" className="btno" style={{ marginTop: "auto" }}>تصفّح الفرص</Link>
-          </article>
-        </div>
-      </section>
-      <section id="how" style={{ background: "#F5F8FD", borderBlock: "1px solid #E5EAF3" }}>
-        <div className="wrapx" style={{ paddingBlock: "56px", display: "flex", flexDirection: "column", gap: "26px" }}>
-          <h2 className="sh">من العيّنة إلى الصفقة في أربع خطوات</h2>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(230px,1fr))", gap: "16px" }}>
-            <div className="cardx">
-              <span className="icx" style={{ fontFamily: "'Alexandria',sans-serif", fontWeight: "800", fontSize: "20px" }}>١</span>
-              <b style={{ fontSize: "19px" }}>عيّنة وحساسات</b>
-              <span style={{ fontSize: "17px", lineHeight: "1.75", color: "#4A5B78" }}>قراءات الموصلية والمغنيسيوم والتدفق، أو ملف Excel</span>
-            </div>
-            <div className="cardx">
-              <span className="icx" style={{ fontFamily: "'Alexandria',sans-serif", fontWeight: "800", fontSize: "20px" }}>٢</span>
-              <b style={{ fontSize: "19px" }}>مؤشر RVI وقرار</b>
-              <span style={{ fontSize: "17px", lineHeight: "1.75", color: "#4A5B78" }}>نحسب قيمة الرجيع لكل مسار، ونوصي بالأجدى</span>
-            </div>
-            <div className="cardx">
-              <span className="icx" style={{ fontFamily: "'Alexandria',sans-serif", fontWeight: "800", fontSize: "20px" }}>٣</span>
-              <b style={{ fontSize: "19px" }}>تحقق ونشر بدون الاسم</b>
-              <span style={{ fontSize: "17px", lineHeight: "1.75", color: "#4A5B78" }}>نطابق القراءة مع المختبر، وننشر الفرصة بدون اسم المحطة</span>
-            </div>
-            <div className="cardx" style={{ background: "#FFF8E6", borderColor: "#F3DFB4" }}>
-              <span className="icx" style={{ background: "#FDEBC2", color: "#8A6316", fontFamily: "'Alexandria',sans-serif", fontWeight: "800", fontSize: "20px" }}>٤</span>
-              <b style={{ fontSize: "19px", color: "#3D2A05" }}>سرية ثم صفقة</b>
-              <span style={{ fontSize: "17px", lineHeight: "1.75", color: "#6E4E0E" }}>اتفاقية سرية، ثم كشف الهوية، ثم صفقة تُدار عبر المنصة</span>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className="wrapx" style={{ paddingBlock: "56px", display: "flex", flexWrap: "wrap", gap: "40px", alignItems: "center" }}>
-        <div style={{ flex: "1 1 420px", minWidth: "0", display: "flex", flexDirection: "column", gap: "16px" }}>
-          <h2 className="sh">وراء كل فرصة، عيّنات موثّقة</h2>
-          <p className="lead2">
-            كل نقطة تمثّل عيّنة من محطة: تتحول إلى السماوي عند قياسها، وإلى الأخضر عند تحقق المختبر منها، وإلى الذهبي عند نشرها فرصةً، ولا يُنشر إلا ما اجتاز التحقق
+      <section className="s1 hero" id="s1">
+        <Sea className="ocean" variant="hero" target="s1" onFail={v.seaFailed} />
+        <div className="caust-fallback" aria-hidden="true" style={{ opacity: v.fallbackOp }} />
+        <span className="rise" style={{ right: "14%", width: "6px", height: "6px", animationDuration: "8s" }} />
+        <span className="rise" style={{ right: "31%", width: "4px", height: "4px", animationDuration: "10s", animationDelay: "-3s" }} />
+        <span className="rise" style={{ right: "52%", width: "7px", height: "7px", animationDuration: "9s", animationDelay: "-5s", background: "#ffe3a6", boxShadow: "0 0 16px 4px rgba(232,176,75,.8)" }} />
+        <span className="rise" style={{ right: "70%", width: "5px", height: "5px", animationDuration: "11s", animationDelay: "-2s" }} />
+        <span className="rise" style={{ right: "86%", width: "4px", height: "4px", animationDuration: "8.5s", animationDelay: "-6s", background: "#b9fff1" }} />
+        <div className="wrap hero-in" ref={v.heroRef}>
+          <h1 className="title hero-t">
+            <span className="bw" style={{ animationDelay: ".3s" }}>ما</span>
+            {" "}
+            <span className="bw" style={{ animationDelay: ".65s" }}>تحت</span>
+            {" "}
+            <span className="bw" style={{ animationDelay: "1s" }}>السطح</span>
+          </h1>
+          <p className="lead" style={{ marginTop: "44px" }}>
+            <span className="bw sm" style={{ animationDelay: "1.6s" }}>معادن</span>
+            {" "}
+            <span className="bw sm" style={{ animationDelay: "1.75s" }}>في</span>
+            {" "}
+            <span className="bw sm" style={{ animationDelay: "1.9s" }}>الرجيع</span>
+            {" "}
+            <span className="bw sm" style={{ animationDelay: "2.05s" }}>الملحي</span>
+            {" "}
+            <span className="bw sm" style={{ animationDelay: "2.2s" }}>تنتظر</span>
+            {" "}
+            <span className="bw sm" style={{ animationDelay: "2.35s" }}>من</span>
+            {" "}
+            <span className="bw sm" style={{ animationDelay: "2.5s" }}>يقرؤها</span>
           </p>
-          <div style={{ display: "flex", gap: "22px", flexWrap: "wrap", fontSize: "16px", color: "#2A3A58" }}>
-            <span style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-              <span style={{ width: "12px", height: "12px", borderRadius: "50%", background: "#3FBFFF" }} />
-              قِيست
-            </span>
-            <span style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-              <span style={{ width: "12px", height: "12px", borderRadius: "50%", background: "#07DDB9" }} />
-              تحقق منها المختبر
-            </span>
-            <span style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-              <span style={{ width: "12px", height: "12px", borderRadius: "50%", background: "#E8B04B" }} />
-              نُشرت فرصةً
-            </span>
-          </div>
         </div>
-        <div aria-hidden="true" style={{ flex: "1 1 420px", minWidth: "0", display: "flex", justifyContent: "center", padding: "28px", border: "1px solid #D2DDF3", borderRadius: "20px", background: "#F5F8FD" }}>
-          <div className="m4">
-            <i style={{ animationDelay: "1.54s" }} />
-            <i style={{ animationDelay: "1.90s" }} />
-            <i style={{ animationDelay: "3.14s" }} />
-            <i style={{ animationDelay: "1.58s" }} />
-            <i style={{ animationDelay: "1.73s" }} />
-            <i style={{ animationDelay: "2.00s" }} />
-            <i style={{ animationDelay: "0.63s" }} />
-            <i style={{ animationDelay: "1.74s" }} />
-            <i style={{ animationDelay: "2.14s" }} />
-            <i style={{ animationDelay: "2.70s" }} />
-            <i style={{ animationDelay: "0.32s" }} />
-            <i style={{ animationDelay: "1.03s" }} />
-            <i style={{ animationDelay: "0.31s" }} />
-            <i style={{ animationDelay: "2.75s" }} />
-            <i style={{ animationDelay: "2.36s" }} />
-            <i style={{ animationDelay: "0.14s" }} />
-            <i style={{ animationDelay: "3.34s" }} />
-            <i style={{ animationDelay: "3.28s" }} />
-            <i style={{ animationDelay: "2.22s" }} />
-            <i style={{ animationDelay: "2.09s" }} />
-            <i style={{ animationDelay: "0.54s" }} />
-            <i style={{ animationDelay: "0.05s" }} />
-            <i style={{ animationDelay: "1.80s" }} />
-            <i style={{ animationDelay: "0.20s" }} />
-            <i style={{ animationDelay: "0.65s" }} />
-            <i style={{ animationDelay: "0.82s" }} />
-            <i style={{ animationDelay: "0.10s" }} />
-            <i style={{ animationDelay: "1.58s" }} />
-            <i style={{ animationDelay: "1.50s" }} />
-            <i style={{ animationDelay: "2.86s" }} />
-            <i style={{ animationDelay: "1.77s" }} />
-            <i style={{ animationDelay: "2.18s" }} />
-            <i style={{ animationDelay: "1.70s" }} />
-            <i style={{ animationDelay: "2.25s" }} />
-            <i style={{ animationDelay: "1.55s" }} />
-            <i style={{ animationDelay: "0.95s" }} />
-            <i style={{ animationDelay: "3.39s" }} />
-            <i style={{ animationDelay: "3.39s" }} />
-            <i style={{ animationDelay: "2.86s" }} />
-            <i style={{ animationDelay: "2.41s" }} />
-            <i style={{ animationDelay: "1.07s" }} />
-            <i style={{ animationDelay: "0.78s" }} />
-            <i style={{ animationDelay: "0.98s" }} />
-            <i style={{ animationDelay: "0.24s" }} />
-            <i style={{ animationDelay: "2.61s" }} />
-            <i style={{ animationDelay: "1.36s" }} />
-            <i style={{ animationDelay: "2.88s" }} />
-            <i style={{ animationDelay: "1.31s" }} />
-            <i style={{ animationDelay: "3.26s" }} />
-            <i style={{ animationDelay: "2.88s" }} />
-            <i style={{ animationDelay: "0.00s" }} />
-            <i style={{ animationDelay: "0.71s" }} />
-            <i style={{ animationDelay: "3.09s" }} />
-            <i style={{ animationDelay: "1.60s" }} />
-            <i style={{ animationDelay: "3.33s" }} />
-            <i style={{ animationDelay: "1.35s" }} />
-            <i style={{ animationDelay: "0.25s" }} />
-            <i style={{ animationDelay: "2.14s" }} />
-            <i style={{ animationDelay: "2.65s" }} />
-            <i style={{ animationDelay: "0.92s" }} />
-            <i style={{ animationDelay: "0.30s" }} />
-            <i style={{ animationDelay: "1.13s" }} />
-            <i style={{ animationDelay: "3.28s" }} />
-            <i style={{ animationDelay: "2.58s" }} />
-            <i style={{ animationDelay: "0.40s" }} />
-            <i style={{ animationDelay: "0.84s" }} />
-            <i style={{ animationDelay: "0.34s" }} />
-            <i style={{ animationDelay: "0.20s" }} />
-            <i style={{ animationDelay: "2.71s" }} />
-            <i style={{ animationDelay: "0.60s" }} />
-            <i style={{ animationDelay: "1.90s" }} />
-            <i style={{ animationDelay: "1.52s" }} />
-            <i style={{ animationDelay: "0.65s" }} />
-            <i style={{ animationDelay: "2.49s" }} />
-            <i style={{ animationDelay: "0.45s" }} />
-            <i style={{ animationDelay: "2.19s" }} />
-            <i style={{ animationDelay: "0.40s" }} />
-            <i style={{ animationDelay: "1.43s" }} />
-            <i style={{ animationDelay: "0.72s" }} />
-            <i style={{ animationDelay: "0.92s" }} />
-            <i style={{ animationDelay: "3.30s" }} />
-            <i style={{ animationDelay: "2.73s" }} />
-            <i style={{ animationDelay: "1.03s" }} />
-            <i style={{ animationDelay: "3.01s" }} />
-            <i style={{ animationDelay: "0.72s" }} />
-            <i style={{ animationDelay: "1.34s" }} />
-            <i style={{ animationDelay: "2.90s" }} />
-            <i style={{ animationDelay: "2.18s" }} />
-            <i style={{ animationDelay: "0.34s" }} />
-            <i style={{ animationDelay: "3.36s" }} />
-            <i style={{ animationDelay: "0.73s" }} />
-            <i style={{ animationDelay: "0.88s" }} />
-            <i style={{ animationDelay: "2.63s" }} />
-            <i style={{ animationDelay: "1.12s" }} />
-            <i style={{ animationDelay: "1.01s" }} />
-            <i style={{ animationDelay: "0.25s" }} />
-          </div>
-        </div>
+        <div className="hint" style={{ position: "relative", zIndex: "3" }}><span className="mouse" />مرّر لتكتشف</div>
       </section>
-      <section id="rvi" style={{ background: "linear-gradient(120deg,#0C1975 0%,#1C3F86 70%,#1766CE 100%)", color: "#fff" }}>
-        <div className="wrapx" style={{ paddingBlock: "60px", display: "flex", flexWrap: "wrap", gap: "40px", alignItems: "center", justifyContent: "space-between" }}>
-          <div style={{ flex: "1 1 440px", minWidth: "0", display: "flex", flexDirection: "column", gap: "14px" }}>
-            <span style={{ fontSize: "17px", color: "#7ADBE7", fontWeight: "600" }}>مؤشر RVI</span>
-            <h2 style={{ margin: "0", fontFamily: "'Alexandria',sans-serif", fontWeight: "800", fontSize: "clamp(28px,3.2vw,42px)", lineHeight: "1.4" }}>
-              {"رقم واحد يجيب: هل رجيعك "}
-              <span style={{ background: "linear-gradient(180deg,#FFE7A8,#E8B04B)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>جدير بالاستثمار؟</span>
-            </h2>
-            <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.85", color: "#C9D8F2", maxWidth: "560px" }}>
-              يجمع جودة التركيب والكمية والجدوى الاقتصادية وموثوقية القياس في رقم من 100؛ ما تجاوز 70 يُنشر فرصةً، وما دون 50 نوضّحه لك بشفافية
-            </p>
-            <Link href="/rvi" style={{ alignSelf: "flex-start", display: "inline-flex", alignItems: "center", height: "48px", padding: "0 22px", borderRadius: "10px", background: "#fff", color: "#0C1975", textDecoration: "none", fontWeight: "700" }}>تفاصيل الحساب</Link>
-          </div>
-          <div style={{ flex: "1 1 440px", minWidth: "0", display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: "12px" }}>
-            <div style={{ padding: "18px", borderRadius: "14px", background: "rgba(255,255,255,.07)", border: "1px solid rgba(255,255,255,.16)" }}>
-              <b style={{ fontFamily: "'Alexandria',sans-serif", fontSize: "28px", color: "#7ADBE7" }}>35٪</b>
-              <div style={{ fontSize: "16px", color: "#C9D8F2" }}>جودة التركيب</div>
-            </div>
-            <div style={{ padding: "18px", borderRadius: "14px", background: "rgba(255,255,255,.07)", border: "1px solid rgba(255,255,255,.16)" }}>
-              <b style={{ fontFamily: "'Alexandria',sans-serif", fontSize: "28px", color: "#3FBFFF" }}>25٪</b>
-              <div style={{ fontSize: "16px", color: "#C9D8F2" }}>الكمية</div>
-            </div>
-            <div style={{ padding: "18px", borderRadius: "14px", background: "rgba(255,255,255,.07)", border: "1px solid rgba(255,255,255,.16)" }}>
-              <b style={{ fontFamily: "'Alexandria',sans-serif", fontSize: "28px", color: "#07DDB9" }}>25٪</b>
-              <div style={{ fontSize: "16px", color: "#C9D8F2" }}>الجدوى الاقتصادية</div>
-            </div>
-            <div style={{ padding: "18px", borderRadius: "14px", background: "rgba(255,255,255,.07)", border: "1px solid rgba(255,255,255,.16)" }}>
-              <b style={{ fontFamily: "'Alexandria',sans-serif", fontSize: "28px", color: "#FFD27A" }}>15٪</b>
-              <div style={{ fontSize: "16px", color: "#C9D8F2" }}>موثوقية القياس</div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className="wrapx" style={{ paddingBlock: "56px 30px", display: "flex", flexDirection: "column", gap: "24px" }}>
-        <h2 className="sh">لماذا الآن</h2>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: "16px", textAlign: "center" }}>
-          <div className="cardx" style={{ alignItems: "center" }}>
-            <span className="icx">⌂</span>
-            <b style={{ fontFamily: "'Alexandria',sans-serif", fontSize: "36px", color: "#0C1975" }}>16.14 مليون</b>
-            <span style={{ fontSize: "17px", color: "#4A5B78" }}>م³ يوميًا القدرة الإنتاجية للمياه في المملكة · الهيئة السعودية للمياه</span>
-          </div>
-          <div className="cardx" style={{ alignItems: "center" }}>
-            <span className="icx">⌁</span>
-            <b style={{ fontFamily: "'Alexandria',sans-serif", fontSize: "36px", color: "#0C1975" }}>2</b>
-            <span style={{ fontSize: "17px", color: "#4A5B78" }}>مساران: المعادن والأملاح، ومياه الري</span>
-          </div>
-          <div className="cardx" style={{ alignItems: "center" }}>
-            <span className="icx">±</span>
-            <b style={{ fontFamily: "'Alexandria',sans-serif", fontSize: "36px", color: "#0C1975" }}>±10٪</b>
-            <span style={{ fontSize: "17px", color: "#4A5B78" }}>هدف دقة القياس مقابل المختبر</span>
-          </div>
-          <div className="cardx" style={{ alignItems: "center" }}>
-            <span className="icx">↗</span>
-            <b style={{ fontFamily: "'Alexandria',sans-serif", fontSize: "36px", color: "#0C1975" }}>8 مليار</b>
-            <span style={{ fontSize: "17px", color: "#4A5B78" }}>ريال استثمارات متوقعة في تعدين الرجيع بحلول 2030</span>
-          </div>
-        </div>
-      </section>
-      <section className="wrapx" style={{ paddingBlock: "30px 56px" }}>
-        <div style={{ borderRadius: "20px", background: "linear-gradient(120deg,#1971E5 0%,#3FBFFF 60%,#07DDB9 100%)", padding: "44px max(24px,4vw)", display: "flex", flexWrap: "wrap", gap: "24px", alignItems: "center", justifyContent: "space-between", color: "#fff" }}>
-          <div style={{ flex: "1 1 420px", minWidth: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
-            <h2 style={{ margin: "0", fontFamily: "'Alexandria',sans-serif", fontWeight: "800", fontSize: "clamp(26px,3vw,38px)" }}>لرجيعك قيمة، دعنا نقيسها</h2>
-            <p style={{ margin: "0", fontSize: "19px", lineHeight: "1.7", color: "#EAF4FF" }}>يوضّح لك التقييم الأول مسار العيّنة الأنسب وقيمتها التقديرية</p>
-          </div>
-          <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
-            <Link href="/signup" style={{ display: "inline-flex", alignItems: "center", height: "52px", padding: "0 26px", borderRadius: "10px", background: "#0C1975", color: "#fff", textDecoration: "none", fontWeight: "700" }}>سجّل محطتك</Link>
-            <Link href="/signup?role=partner" style={{ display: "inline-flex", alignItems: "center", height: "52px", padding: "0 26px", borderRadius: "10px", background: "rgba(255,255,255,.2)", border: "1px solid rgba(255,255,255,.6)", color: "#fff", textDecoration: "none", fontWeight: "700" }}>انضم كشريك</Link>
-          </div>
-        </div>
-      </section>
-      <footer style={{ background: "#0C1975", color: "#C9D8F2" }}>
-        <div className="wrapx" style={{ paddingBlock: "28px", display: "flex", justifyContent: "space-between", gap: "16px", flexWrap: "wrap", fontSize: "16px" }}>
-          <span dir="ltr" style={{ fontFamily: "'Alexandria',sans-serif", fontWeight: "700", color: "#fff" }}>REJECT<span style={{ color: "#E8B04B" }}>2</span>VALUE</span>
-          <span>منصة استثمارية لرجيع محطات التحلية</span>
-        </div>
-      </footer>
-      <div style={{ position: "fixed", left: "max(20px, env(safe-area-inset-left, 0px))", bottom: "calc(20px + env(safe-area-inset-bottom, 0px))", zIndex: "50", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "12px" }}>
-        {v.open && (<>
-          <section aria-label="مساعد Reject2Value" style={{ width: "min(360px, calc(100vw - 40px))", maxHeight: "540px", display: "flex", flexDirection: "column", borderRadius: "24px", overflow: "hidden", background: "#FFFFFF", boxShadow: "0 30px 60px rgba(12,25,117,0.35)" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "12px", padding: "16px 18px", background: "linear-gradient(120deg,#0C1975,#1C3F86)", color: "#FFFFFF" }}>
-              <span style={{ width: "40px", height: "40px", borderRadius: "50%", background: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.2)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <svg aria-hidden="true" width="20" height="25" viewBox="0 0 64 80" style={{ overflow: "visible" }}>
-                  <path d="M32 2 C32 2 4 36 4 52 A28 28 0 0 0 60 52 C60 36 32 2 32 2 Z" fill="url(#rvBase)" />
-                  <path d="M42 27 L43.3 32.7 L49 34 L43.3 35.3 L42 41 L40.7 35.3 L35 34 L40.7 32.7 Z" fill="#FFF3D1" />
-                </svg>
-              </span>
-              <span style={{ flex: "1 1 auto", display: "flex", flexDirection: "column" }}>
-                <span style={{ fontWeight: "700", fontSize: "17px" }}>مساعد Reject2Value</span>
-                <span style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "14px", color: "#7ADBE7" }}>
-                  <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#07DDB9" }} />
-                  يجيب فورًا
-                </span>
-              </span>
-              <button type="button" onClick={v.toggle} aria-label="إغلاق المساعد" style={{ width: "40px", height: "40px", border: "0", borderRadius: "12px", background: "rgba(255,255,255,0.1)", color: "#FFFFFF", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
-              </button>
-            </div>
-            <div style={{ flex: "1 1 auto", overflowY: "auto", padding: "16px", display: "flex", flexDirection: "column", gap: "10px", background: "#F5F8FD" }}>
-              <div style={{ alignSelf: "flex-start", maxWidth: "85%", padding: "12px 14px", borderRadius: "16px 16px 16px 4px", background: "#FFFFFF", boxShadow: "0 4px 10px rgba(12,25,117,0.06)", fontSize: "16px", lineHeight: "1.7" }}>أهلًا بك، اختر سؤالًا أو اكتب سؤالك</div>
-              {v.hasQ && (<>
-                <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-                  <div style={{ alignSelf: "flex-end", maxWidth: "85%", padding: "10px 14px", borderRadius: "16px 16px 4px 16px", background: "linear-gradient(270deg, #3FBFFF, #07DDB9)", color: "#0C1975", fontSize: "16px", fontWeight: "600" }}>{v.q}</div>
-                  <div style={{ alignSelf: "flex-start", maxWidth: "85%", padding: "12px 14px", borderRadius: "16px 16px 16px 4px", background: "#FFFFFF", boxShadow: "0 4px 10px rgba(12,25,117,0.06)", fontSize: "16px", lineHeight: "1.75" }}>{v.a}</div>
-                </div>
-              </>)}
-              <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", paddingTop: "4px" }}>
-                {(v.faqs || []).map((f: any, $index: number) => (<Fragment key={$index}>
-                  <button type="button" onClick={f.pick} style={{ fontFamily: "inherit", fontSize: "15px", padding: "8px 12px", minHeight: "36px", borderRadius: "999px", border: "1px solid #D2DDF3", background: "#FFFFFF", color: "#1766CE", cursor: "pointer" }}>{f.q}</button>
-                </Fragment>))}
+      <section className="s2" id="s2">
+        <Sea className="ocean deepsea" variant="deep" />
+        {" "}
+        <span className="rise" style={{ right: "12%", animationDelay: "0s" }} />
+        <span className="rise" style={{ right: "28%", animationDelay: "2.5s", background: "#07DDB9" }} />
+        <span className="rise" style={{ right: "46%", animationDelay: "5s" }} />
+        <span className="rise" style={{ right: "63%", animationDelay: "1.2s", background: "#E8B04B", boxShadow: "0 0 14px 3px rgba(232,176,75,.6)" }} />
+        <span className="rise" style={{ right: "80%", animationDelay: "3.7s" }} />
+        <span className="rise" style={{ right: "92%", animationDelay: "6.3s", background: "#07DDB9" }} />
+        <div className="wrap" style={{ position: "relative", zIndex: "3" }}>
+          <p className={`say rev ${v.sayOn}`} id="say">من البحر إلى المعدن، في ثلاث محطات</p>
+          <div className="morph-sec" id="journey">
+            <div className="mtxt">
+              <div className={`tx ${v.tx0}`}>
+                <small>المحطة الأولى · السطح</small>
+                <b>مياه البحر</b>
+                <p>{"تدخل محطات التحلية، لتصل "}<mark>عذبةً</mark>{" إلى كل بيت"}</p>
+              </div>
+              <div className={`tx ${v.tx1}`}>
+                <small>المحطة الثانية · التحلية</small>
+                <b>رجيع أشد تركيزًا</b>
+                <p>{"وفي أثناء تحليتها، يتكوّن رجيع ملحي "}<mark>أشد تركيزًا</mark>{" من مياه البحر"}</p>
+              </div>
+              <div className={`tx gold ${v.tx2}`}>
+                <small>المحطة الثالثة · العمق</small>
+                <b>معادن تنتظر</b>
+                <p>{"يُعامل اليوم عبئًا، ويحمل "}<mark>معادن قابلة للاستخلاص</mark></p>
+              </div>
+              <div className="pills" role="tablist" aria-label="المحطات">
+                <button type="button" className={`pill ${v.pl0}`} onClick={v.go0}><span>١ · السطح</span><i key={v.cycle} {...v.pill(0)} /></button>
+                {" "}
+                <button type="button" className={`pill ${v.pl1}`} onClick={v.go1}><span>٢ · التحلية</span><i key={v.cycle} {...v.pill(1)} /></button>
+                {" "}
+                <button type="button" className={`pill ${v.pl2}`} onClick={v.go2}><span>٣ · العمق</span><i key={v.cycle} {...v.pill(2)} /></button>
               </div>
             </div>
-            <form onSubmit={v.ask} style={{ display: "flex", gap: "8px", padding: "12px", borderTop: "1px solid #E1EAF0", background: "#FFFFFF" }}>
-              <label htmlFor="bot-input" style={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden" }}>اكتب سؤالك</label>
-              <input id="bot-input" type="text" value={v.draft} onInput={v.typed} placeholder="اكتب سؤالك" style={{ flex: "1 1 auto", minWidth: "0", fontFamily: "inherit", fontSize: "16px", height: "44px", padding: "0 12px", borderRadius: "12px", border: "1px solid #D5E2EA", background: "#F5F8FD", color: "#0A2233" }} />
-              <button type="submit" aria-label="إرسال" style={{ width: "44px", height: "44px", border: "0", borderRadius: "12px", background: "linear-gradient(270deg, #3FBFFF, #07DDB9)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0C1975" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M20 12H4M10 6l-6 6 6 6" /></svg>
+            <div className="mshape">
+              <svg viewBox="0 0 400 400" aria-hidden="true">
+                <defs>
+                  <linearGradient id="shB" x1=".2" y1="0" x2=".7" y2="1">
+                    <stop offset="0" stopColor="#9BE8F2" />
+                    <stop offset=".5" stopColor="#2F8BEF" />
+                    <stop offset="1" stopColor="#0F2FA0" />
+                  </linearGradient>
+                  <linearGradient id="shG" x1=".2" y1="0" x2=".7" y2="1">
+                    <stop offset="0" stopColor="#FFF1C9" />
+                    <stop offset=".5" stopColor="#E8B04B" />
+                    <stop offset="1" stopColor="#8A5A12" />
+                  </linearGradient>
+                </defs>
+                <circle cx="200" cy="210" r="170" fill="none" stroke="rgba(122,219,231,.12)" strokeWidth="1.5" />
+                <circle cx="200" cy="210" r="140" fill="none" stroke="rgba(122,219,231,.08)" strokeWidth="1" strokeDasharray="4 8" />
+                <path ref={v.shapeB} d={DROP_D} fill="url(#shB)" className="shp" />
+                <path ref={v.shapeG} d={DROP_D} fill="url(#shG)" style={{ opacity: 0 }} />
+                <g className="det" style={cssText(v.det0)}><ellipse cx="160" cy="215" rx="16" ry="30" fill="rgba(255,255,255,.55)" /></g>
+                <g className="det" style={cssText(v.det1)} fill="none" stroke="rgba(255,255,255,.75)" strokeWidth="3" strokeLinecap="round">
+                  <path d="M120 250 H145 M120 280 H145 M170 250 H190 M170 280 H190 M225 250 H250 M225 280 H250 M282 170 H300 M282 210 H300 M282 250 H300" />
+                </g>
+                <g className="det" style={cssText(v.det2)} fill="none" stroke="rgba(255,255,255,.8)" strokeWidth="3" strokeLinejoin="round"><path d="M80 140 L200 210 L320 140 M200 210 V340" /></g>
+              </svg>
+              <button type="button" className="arrowb nx" onClick={v.goNext} aria-label="المحطة التالية">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <circle cx="32" cy="32" r="28" className="nr-bg" />
+                  <circle key={v.cycle} cx="32" cy="32" r="28" pathLength="1" {...v.ring} />
+                  <path d="M38 22 L28 32 L38 42" className="nr-ar" />
+                </svg>
               </button>
-            </form>
-          </section>
-        </>)}
-        <button type="button" onClick={v.toggle} aria-label="الأسئلة الشائعة" style={{ height: "58px", padding: "0 20px 0 16px", border: "0", borderRadius: "999px", background: "linear-gradient(120deg,#0C1975,#1C3F86)", color: "#FFFFFF", fontFamily: "inherit", fontSize: "17px", fontWeight: "700", display: "flex", alignItems: "center", gap: "10px", boxShadow: "0 0 0 3px rgba(63,191,255,0.35), 0 16px 34px rgba(12,25,117,0.4)", cursor: "pointer" }}>
-          <span style={{ width: "34px", height: "34px", borderRadius: "50%", background: "linear-gradient(160deg, #3FBFFF, #07DDB9)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0C1975" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.5A8 8 0 1 1 21 12z" /></svg>
-          </span>
-          لديك سؤال؟
-        </button>
-      </div>
+              {" "}
+              <button type="button" className="arrowb pv" onClick={v.goPrev} aria-label="المحطة السابقة">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <circle cx="32" cy="32" r="28" className="nr-bg" />
+                  <path d="M26 22 L36 32 L26 42" className="nr-ar" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section className="s4" id="s4">
+        <div className="wrap">
+          <span className="eyb">ماذا يحمل الرجيع؟</span>
+          <h2>معادن لها سوق</h2>
+          <p className="s4-sub">لكل معدن تركيزه، ولكل تركيز قيمة نقيسها بدقة</p>
+          <div className={`fan ${v.fanOn}`} id="fan">
+            <button type="button" className={`mc e-Li ${v.c0}`} onClick={v.t0} aria-label="الليثيوم: اضغط لمعرفة استخداماته" style={{ "--k": "-2", "--a": "2", transitionDelay: ".8s", order: "4" } as React.CSSProperties}>
+              <span className="flip">
+                <span className="face" style={{ background: "linear-gradient(160deg,#7ADBE7,#1971E5)" }}>
+                  <span className="z">3</span>
+                  <span className="sy">Li</span>
+                  <span className="nm">الليثيوم</span>
+                </span>
+                <span className="back">
+                  <small>يدخل في</small>
+                  <b>بطاريات الجوالات والسيارات الكهربائية</b>
+                  <span className="sy2">Li</span>
+                </span>
+              </span>
+            </button>
+            {" "}
+            <button type="button" className={`mc e-Ca z2 ${v.c1}`} onClick={v.t1} aria-label="الكالسيوم: اضغط لمعرفة استخداماته" style={{ "--k": "-1", "--a": "1", transitionDelay: ".4s", order: "3" } as React.CSSProperties}>
+              <span className="flip">
+                <span className="face" style={{ background: "linear-gradient(160deg,#3FBFFF,#1C3F86)" }}>
+                  <span className="z">20</span>
+                  <span className="sy">Ca</span>
+                  <span className="nm">الكالسيوم</span>
+                </span>
+                <span className="back"><small>يدخل في</small><b>مواد البناء ومعالجة المياه</b><span className="sy2">Ca</span></span>
+              </span>
+            </button>
+            {" "}
+            <button type="button" className={`mc e-K ${v.c2}`} onClick={v.t2} aria-label="البوتاسيوم: اضغط لمعرفة استخداماته" style={{ "--k": "2", "--a": "2", transitionDelay: ".8s", order: "0" } as React.CSSProperties}>
+              <span className="flip">
+                <span className="face" style={{ background: "linear-gradient(160deg,#07DDB9,#1766CE)" }}>
+                  <span className="z">19</span>
+                  <span className="sy">K</span>
+                  <span className="nm">البوتاسيوم</span>
+                </span>
+                <span className="back">
+                  <small>يدخل في</small>
+                  <b>الأسمدة الزراعية وتغذية المحاصيل</b>
+                  <span className="sy2">K</span>
+                </span>
+              </span>
+            </button>
+            {" "}
+            <button type="button" className={`mc e-Na z2 ${v.c3}`} onClick={v.t3} aria-label="الصوديوم: اضغط لمعرفة استخداماته" style={{ "--k": "1", "--a": "1", transitionDelay: ".4s", order: "1" } as React.CSSProperties}>
+              <span className="flip">
+                <span className="face" style={{ background: "linear-gradient(160deg,#1766CE,#0C1975)" }}>
+                  <span className="z">11</span>
+                  <span className="sy">Na</span>
+                  <span className="nm">الصوديوم</span>
+                </span>
+                <span className="back"><small>يدخل في</small><b>صناعة الكلور والصودا الكاوية</b><span className="sy2">Na</span></span>
+              </span>
+            </button>
+            {" "}
+            <button type="button" className={`mc e-Mg mid ${v.c4}`} onClick={v.t4} aria-label="المغنيسيوم: اضغط لمعرفة استخداماته" style={{ "--k": "0", "--a": "0", transitionDelay: ".1s", order: "2" } as React.CSSProperties}>
+              <span className="flip">
+                <span className="face" style={{ background: "linear-gradient(160deg,#1971E5,#0C1975)", borderColor: "rgba(232,176,75,.7)" }}>
+                  <span className="z">12</span>
+                  <span className="sy">Mg</span>
+                  <span className="nm">المغنيسيوم</span>
+                </span>
+                <span className="back">
+                  <small>يدخل في</small>
+                  <b>السبائك الخفيفة والأسمدة الزراعية</b>
+                  <span className="sy2">Mg</span>
+                </span>
+              </span>
+            </button>
+          </div>
+          <p className="tap">المس البطاقة لتكتشف أين يدخل كل معدن</p>
+        </div>
+      </section>
+      <section className="s3" id="s3">
+        <div className="wrap" style={{ display: "flex", justifyContent: "center", marginBottom: "14px" }}>
+          <h2 className={`h3 end kin ${v.endOn}`} id="endT">
+            <span className="kw" style={{ "--x": "-260px", "--y": "-120px", "--r": "-14deg", transitionDelay: ".0s" } as React.CSSProperties}>من</span>
+            {" "}
+            <span className="kw" style={{ "--x": "220px", "--y": "-160px", "--r": "10deg", transitionDelay: ".18s" } as React.CSSProperties}>قطرة</span>
+            {" "}
+            <span className="kw grad" style={{ "--x": "-180px", "--y": "140px", "--r": "8deg", transitionDelay: ".36s" } as React.CSSProperties}><span>إلى قيمة</span></span>
+          </h2>
+        </div>
+        <div style={{ position: "relative" }}>
+          <span className="conv" style={{ "--x": "-340px", "--y": "-180px" } as React.CSSProperties} />
+          <span className="conv" style={{ "--x": "320px", "--y": "-220px", animationDelay: ".5s" } as React.CSSProperties} />
+          <span className="conv" style={{ "--x": "-280px", "--y": "200px", animationDelay: "1s", background: "#07DDB9" } as React.CSSProperties} />
+          <span className="conv" style={{ "--x": "300px", "--y": "160px", animationDelay: "1.5s" } as React.CSSProperties} />
+          <span className="conv" style={{ "--x": "0px", "--y": "-300px", animationDelay: "2s", background: "#E8B04B", boxShadow: "0 0 12px 3px rgba(232,176,75,.7)" } as React.CSSProperties} />
+          <span className="conv" style={{ "--x": "-120px", "--y": "280px", animationDelay: "2.5s" } as React.CSSProperties} />
+          <div className="score" id="score" ref={v.scoreRef} style={{ background: "conic-gradient(#07DDB9 0deg, #3FBFFF 0deg, rgba(255,255,255,.1) 0deg 360deg)" }} role="img" aria-label="مثال لمؤشر قيمة الرجيع">
+            <div className="score-in"><b className="num" ref={v.numRef}>0</b><span className="lbl">RVI / 100</span></div>
+          </div>
+        </div>
+        <div className="wrap" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "18px" }}>
+          <div className="cta-row">
+            <Link className="cta p" href="/signup">اكتشف المنصة</Link>
+            <Link className="cta s" href="/signup?mode=login">تسجيل الدخول</Link>
+          </div>
+          <span className="fine">الرقم توضيحي من بيانات تجريبية</span>
+        </div>
+      </section>
+      <footer className="wrap foot">
+        <span dir="ltr">REJECT2VALUE · HydroNova</span>
+        <span>منصة استثمارية لتحويل الرجيع الملحي إلى قيمة</span>
+      </footer>
     </div>
     </>
   );
