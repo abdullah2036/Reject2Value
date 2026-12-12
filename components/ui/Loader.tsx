@@ -1,3 +1,5 @@
+'use client';
+import { useLang } from '@/components/ui/lang';
 /**
  * Branded screen shown while a page's data loads. It fades in after a short delay, so quick navigations never flash it.
  * `dark` matches the dark entry pages (sign-in, team) so moving between them never flashes a light screen.
@@ -20,11 +22,21 @@ const CSS = `
 @keyframes r2v-drop{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes r2v-bar{0%{transform:translateX(260%)}100%{transform:translateX(-110%)}}
 @media (prefers-reduced-motion:reduce){.r2v-load,.r2v-load svg,.r2v-load .bar i{animation:none}.r2v-load{opacity:1}}
-`;
+
+/* ltr */
+@keyframes r2v-bar-ltr{0%{transform:translateX(-260%)}100%{transform:translateX(110%)}}
+html[dir=ltr] .r2v-load{background:radial-gradient(60% 50% at 50% 42%,#E6F1FC 0%,#F3F7FD 70%);animation:r2v-in .3s ease-out .15s forwards}
+html[dir=ltr] .r2v-load svg{animation:r2v-drop 1.6s ease-in-out infinite}
+html[dir=ltr] .r2v-load .bar{background:#DCE7F5}
+html[dir=ltr] .r2v-load .bar i{background:linear-gradient(270deg,#1971E5,#07DDB9);animation:r2v-bar-ltr 1.1s ease-in-out infinite}
+html[dir=ltr] .r2v-load.dk{background:radial-gradient(60% 50% at 50% 42%,#0b2275 0%,#061451 45%,#040b30 100%)}
+html[dir=ltr] .r2v-load.dk .bar{background:rgba(255,255,255,.12)}
+@media (prefers-reduced-motion:reduce){html[dir=ltr] .r2v-load,html[dir=ltr] .r2v-load svg,html[dir=ltr] .r2v-load .bar i{animation:none}}`;
 
 export function Loader({ dark = false }: { dark?: boolean }) {
+  const { t } = useLang();
   return (
-    <div className={dark ? 'r2v-load dk' : 'r2v-load'} role="status" aria-live="polite" aria-label="جارٍ التحميل">
+    <div className={dark ? 'r2v-load dk' : 'r2v-load'} role="status" aria-live="polite" aria-label={t("جارٍ التحميل", "Loading")}>
       <style href="r2v-loading" precedence="default">{CSS}</style>
       <svg viewBox="0 0 64 80" aria-hidden="true">
         <defs>
@@ -41,7 +53,7 @@ export function Loader({ dark = false }: { dark?: boolean }) {
         <path d="M42 27 L43.3 32.7 L49 34 L43.3 35.3 L42 41 L40.7 35.3 L35 34 L40.7 32.7 Z" fill="#FFF3D1" />
       </svg>
       <span className="wm" dir="ltr">REJECT<b>2</b>VALUE</span>
-      <span className="tg">لرجيعك قيمة</span>
+      <span className="tg">{t("لرجيعك قيمة", "Your brine has value")}</span>
       <span className="bar" aria-hidden="true"><i /></span>
     </div>
   );

@@ -13,6 +13,17 @@ export const FIELD_LABELS: Record<Field, string> = {
   cl: 'كلوريد', so4: 'كبريتات', hco3: 'بيكربونات', ec: 'الموصلية', feed_ec: 'موصلية مياه التغذية', ph: 'الرقم الهيدروجيني',
   temp: 'درجة الحرارة', recovery: 'نسبة الاسترداد', flow: 'التدفق اليومي', notes: 'ملاحظات', lab_name: 'اسم المختبر',
 };
+export const FIELD_LABELS_EN: Record<Field, string> = {
+  sample_id: 'Sample ID', date: 'Sampling date', mg: 'Magnesium', ca: 'Calcium', na: 'Sodium', k: 'Potassium',
+  cl: 'Chloride', so4: 'Sulfate', hco3: 'Bicarbonate', ec: 'Conductivity', feed_ec: 'Feed water conductivity', ph: 'pH',
+  temp: 'Temperature', recovery: 'Recovery rate', flow: 'Daily flow', notes: 'Notes', lab_name: 'Lab name',
+};
+/** English for the row checks below. */
+export const ROW_MESSAGES_EN: Record<string, string> = {
+  'قيمة سالبة، صحّحها أو استبعد الصف': 'Negative value. Fix it or leave the row out',
+  'أدخل قيمة المغنيسيوم أو احذف الصف': 'Enter a magnesium value or remove the row',
+  'يبدو أن الوحدة g/L، هل نحوّلها إلى mg/L؟': 'This looks like g/L. Convert it to mg/L?',
+};
 export const CORE_FIELDS: Field[] = ['sample_id', 'date', 'mg', 'ca', 'ec', 'flow'];
 export const NUMERIC_FIELDS: Field[] = ['mg', 'ca', 'na', 'k', 'cl', 'so4', 'hco3', 'ec', 'feed_ec', 'ph', 'temp', 'recovery', 'flow'];
 

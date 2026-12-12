@@ -3,6 +3,7 @@ import crypto from 'node:crypto';
 import { query, one, json } from '@/lib/db';
 import { deliver, mailProblem } from '@/lib/email/send';
 import { tpl } from '@/lib/email/templates';
+import { serverLang } from '@/lib/i18n-server';
 import { serverSecret } from './session';
 
 export type Purpose = 'signup' | 'login' | 'team' | 'team_signup';
@@ -55,7 +56,7 @@ export async function issueCode(rawEmail: string, purpose: Purpose, payload?: un
     [email, purpose, hashCode(email, purpose, code), payload === undefined ? null : json(payload),
       new Date(now + CODE_TTL_MS).toISOString(), new Date(now).toISOString(), ip ?? null],
   );
-  const sent = await deliver(tpl.code(email, purpose, code));
+  const sent = await deliver({ ...tpl.code(email, purpose, code), lang: await serverLang() });
   if (!sent) {
     await query(`delete from auth_codes where id = $1`, [row!.id]);
     return { ok: false, error: 'email' };

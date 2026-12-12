@@ -3,6 +3,7 @@ import bcrypt from 'bcryptjs';
 import { query, one } from '@/lib/db';
 import { sendLater } from '@/lib/email/send';
 import { tpl } from '@/lib/email/templates';
+import { serverLang } from '@/lib/i18n-server';
 import { issueCode, verifyCode, normalizeEmail, isEmail, type Purpose } from './codes';
 import type { Session } from './session';
 
@@ -55,15 +56,15 @@ export async function completeVerification(
   if (purpose === 'signup') {
     const p = v.payload;
     const u = await one<UserRow>(
-      `insert into users (email, name, org_name, phone, role, last_login_at) values ($1, $2, $3, $4, $5, now())
+      `insert into users (email, name, org_name, phone, role, last_login_at, lang) values ($1, $2, $3, $4, $5, now(), $6)
        on conflict (email) do nothing returning id, role, name, org_name, email`,
-      [email, p.name, p.org, p.phone, p.role],
+      [email, p.name, p.org, p.phone, p.role, await serverLang()],
     );
     if (!u) return { ok: false, error: 'exists' };
     await sendLater(tpl.welcome(email, p.name, p.role));
     return { ok: true, session: toSession(u), isNew: true };
   }
-  const u = await one<UserRow>(`update users set last_login_at = now() where email = $1 returning id, role, name, org_name, email`, [email]);
+  const u = await one<UserRow>(`update users set last_login_at = now(), lang = $2 where email = $1 returning id, role, name, org_name, email`, [email, await serverLang()]);
   if (!u || (purpose === 'team') !== (u.role === 'admin')) return { ok: false, error: 'invalid' };
   return { ok: true, session: toSession(u), isNew: false };
 }

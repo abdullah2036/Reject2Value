@@ -6,6 +6,7 @@ import bcrypt from 'bcryptjs';
 import { query, one, tx } from '@/lib/db';
 import { sendLater } from '@/lib/email/send';
 import { tpl } from '@/lib/email/templates';
+import { serverLang } from '@/lib/i18n-server';
 import { issueCode, verifyCode, normalizeEmail, isEmail } from './codes';
 
 export const TEAM_ORG = 'فريق Reject2Value';
@@ -40,9 +41,9 @@ export async function completeTeamSignup(
   if (!v.ok) return v;
   if (await one(`select 1 from users where email = $1`, [email])) return { ok: false, error: 'taken' };
   const row = await one<{ id: string }>(
-    `insert into team_requests (email, name, password_hash) values ($1, $2, $3)
+    `insert into team_requests (email, name, password_hash, lang) values ($1, $2, $3, $4)
      on conflict (email) where status = 'pending' do nothing returning id`,
-    [email, v.payload.name, v.payload.hash],
+    [email, v.payload.name, v.payload.hash, await serverLang()],
   );
   if (!row) return { ok: false, error: 'pending' };
   const recent = await one<{ c: number }>(`select count(*)::int as c from team_requests where created_at > now() - interval '1 hour'`);
@@ -59,15 +60,15 @@ export async function decideTeamRequest(
 ): Promise<{ ok: true } | Fail<'not_found' | 'taken'>> {
   if (!UUID.test(id)) return { ok: false, error: 'not_found' };
   const r = await tx(async (q) => {
-    const [req] = await q<{ email: string; name: string; password_hash: string }>(
-      `select email, name, password_hash from team_requests where id = $1 and status = 'pending' for update`, [id],
+    const [req] = await q<{ email: string; name: string; password_hash: string; lang: string }>(
+      `select email, name, password_hash, lang from team_requests where id = $1 and status = 'pending' for update`, [id],
     );
     if (!req) return { ok: false as const, error: 'not_found' as const };
     if (approve) {
       const [u] = await q<{ id: string }>(
-        `insert into users (email, name, org_name, role, password_hash, job_title) values ($1, $2, $3, 'admin', $4, $3)
+        `insert into users (email, name, org_name, role, password_hash, job_title, lang) values ($1, $2, $3, 'admin', $4, $3, $5)
          on conflict (email) do nothing returning id`,
-        [req.email, req.name, TEAM_ORG, req.password_hash],
+        [req.email, req.name, TEAM_ORG, req.password_hash, req.lang === 'en' ? 'en' : 'ar'],
       );
       if (!u) {
         await q(`update team_requests set status = 'rejected', decided_at = now(), decided_by = $2 where id = $1`, [id, by]);
@@ -75,10 +76,10 @@ export async function decideTeamRequest(
       }
     }
     await q(`update team_requests set status = $2, decided_at = now(), decided_by = $3 where id = $1`, [id, approve ? 'approved' : 'rejected', by]);
-    return { ok: true as const, email: req.email, name: req.name };
+    return { ok: true as const, email: req.email, name: req.name, lang: (req.lang === 'en' ? 'en' : 'ar') as 'ar' | 'en' };
   });
   if (!r.ok) return r;
-  await sendLater(approve ? tpl.teamApproved(r.email, r.name) : tpl.teamDeclined(r.email, r.name));
+  await sendLater({ ...(approve ? tpl.teamApproved(r.email, r.name) : tpl.teamDeclined(r.email, r.name)), lang: r.lang });
   return { ok: true };
 }
 

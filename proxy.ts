@@ -1,22 +1,40 @@
-/** Optimistic route protection: bounce signed-out or wrong-role visitors before rendering.
+/** Runs before every page: picks the interface language from the cookie (Arabic by default) and serves that version
+ *  under the same URL, and bounces signed-out or wrong-role visitors before rendering.
  *  Every page and API handler still checks the session itself. */
 import { NextResponse, type NextRequest } from 'next/server';
 import { readSessionToken, SESSION_COOKIE } from '@/lib/auth/session';
+import { LANG_COOKIE, asLang, isLang } from '@/lib/i18n';
 
 const OWNER = ['/upload', '/owner', '/offers', '/device'];
+const YEAR = 60 * 60 * 24 * 365;
 
 export async function proxy(req: NextRequest) {
-  const { pathname, search } = req.nextUrl;
-  const s = await readSessionToken(req.cookies.get(SESSION_COOKIE)?.value);
-  if (pathname.startsWith('/admin')) {
-    if (s?.role !== 'admin') return NextResponse.redirect(new URL('/team', req.url));
-    return NextResponse.next();
+  const { pathname, search, searchParams } = req.nextUrl;
+
+  // ?lang=en or ?lang=ar on any page link switches the language and drops the parameter
+  const asked = searchParams.get('lang');
+  if (isLang(asked)) {
+    const clean = req.nextUrl.clone();
+    clean.searchParams.delete('lang');
+    const res = NextResponse.redirect(clean);
+    res.cookies.set(LANG_COOKIE, asked, { path: '/', maxAge: YEAR, sameSite: 'lax', secure: req.nextUrl.protocol === 'https:' });
+    return res;
   }
-  if (OWNER.some((p) => pathname === p || pathname.startsWith(p + '/'))) {
-    if (!s) return NextResponse.redirect(new URL(`/signup?mode=login&next=${encodeURIComponent(pathname + search)}`, req.url));
-    if (s.role !== 'owner') return NextResponse.redirect(new URL(s.role === 'admin' ? '/admin' : '/market', req.url));
+
+  if (pathname.startsWith('/admin') || OWNER.some((p) => pathname === p || pathname.startsWith(p + '/'))) {
+    const s = await readSessionToken(req.cookies.get(SESSION_COOKIE)?.value);
+    if (pathname.startsWith('/admin')) {
+      if (s?.role !== 'admin') return NextResponse.redirect(new URL('/team', req.url));
+    } else {
+      if (!s) return NextResponse.redirect(new URL(`/signup?mode=login&next=${encodeURIComponent(pathname + search)}`, req.url));
+      if (s.role !== 'owner') return NextResponse.redirect(new URL(s.role === 'admin' ? '/admin' : '/market', req.url));
+    }
   }
-  return NextResponse.next();
+
+  const url = req.nextUrl.clone();
+  url.pathname = `/${asLang(req.cookies.get(LANG_COOKIE)?.value)}${pathname === '/' ? '' : pathname}`;
+  return NextResponse.rewrite(url);
 }
 
-export const config = { matcher: ['/admin/:path*', '/upload', '/owner', '/offers', '/device'] };
+// every page; not API routes, Next's own files or static files
+export const config = { matcher: ['/((?!api/|_next/|.*\\.[a-z0-9]+$).*)'] };

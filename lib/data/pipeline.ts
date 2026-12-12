@@ -8,11 +8,14 @@ import { notify } from '@/lib/email/send';
 import { tpl } from '@/lib/email/templates';
 import { getSubmissionByCode, reanalyzeWithLab, type SubmissionRow } from './submissions';
 import { commission, currentQuarter, EVALUATION_FEE, SUBSCRIPTION_YEAR } from './money';
+import type { Lang } from '@/lib/i18n';
+import { en as dataEn } from '@/lib/i18n-data';
 
 const fmt = (v: number, d = 0) => v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const LEVEL_COST = ['', 'منخفضة', 'متوسطة', 'مرتفعة'];
 const LEVEL_RET = ['', 'منخفض', 'متوسط', 'مرتفع'];
 export const productWord = (p: string) => (p === 'irrigation' ? 'مياه ري' : p === 'ca' ? 'كالسيوم' : p === 'nacl' ? 'كلوريد الصوديوم' : 'مغنيسيوم');
+const productWordEn = (p: string) => (p === 'irrigation' ? 'Irrigation water' : p === 'ca' ? 'Calcium' : p === 'nacl' ? 'Sodium chloride' : 'Magnesium');
 
 async function mustGet(code: string): Promise<SubmissionRow> {
   const s = await getSubmissionByCode(code);
@@ -74,10 +77,7 @@ export async function requestRemeasure(code: string, adminId: string): Promise<v
   if (lab) await query(`update lab_results set decision = 'remeasure', decided_by = $2, decided_at = now() where submission_id = $1`, [s.id, adminId]);
   await query(`update submissions set status = 'remeasure' where id = $1`, [s.id]);
   const owner = await one<{ email: string }>(`select email from users where id = $1`, [s.owner_id]);
-  const reason = lab?.max_diff
-    ? `فرق قراءات الحساس عن نتيجة المختبر للعيّنة ${code} بلغ ${fmt(lab.max_diff, 1)}٪، وهو أعلى من الحد المقبول ±15٪.`
-    : `يحتاج فريقنا إلى قياس جديد للعيّنة ${code} قبل اعتماد النتائج.`;
-  await notify(tpl.remeasure(owner!.email, code, reason));
+  await notify(tpl.remeasure(owner!.email, code, lab?.max_diff ? Number(lab.max_diff) : null));
 }
 
 function opportunityFigures(a: Analysis) {
@@ -177,9 +177,13 @@ export async function setDealValue(interestId: string, value: number): Promise<{
   return { commission: c };
 }
 
-export interface PipelineItem { code: string; label: string; sub: string; href?: string; pct?: number; id?: string; dealValue?: number | null; commission?: number | null; review?: boolean }
+export interface PipelineItem { code: string; label: string; sub: string; href?: string; pct?: number; id?: string; dealValue?: number | null; commission?: number | null; review?: boolean; verified?: boolean }
 
-export async function pipelineData() {
+export async function pipelineData(lang: Lang = 'ar') {
+  const en = lang === 'en';
+  const t = <T,>(ar: T, e: T): T => (en ? e : ar);
+  const dx = (s: string) => (en ? dataEn(s) : s);
+  const pw = (p: string) => (en ? productWordEn(p) : productWord(p));
   const q = currentQuarter();
   const subs = await query<SubmissionRow & { org_name: string; has_lab: boolean; lab_decision: string | null; max_diff: number | null }>(
     `select s.*, u.org_name, (l.id is not null) as has_lab, l.decision as lab_decision, l.max_diff
@@ -201,33 +205,38 @@ export async function pipelineData() {
      where stage = 'deal' and deal_at >= $1 and deal_at < $2`, [q.start.toISOString(), q.end.toISOString()]);
 
   const days = (iso: string | null) => (iso ? Math.max(1, Math.ceil((Date.now() - new Date(iso).getTime()) / 86400000)) : 1);
-  const word = (s: SubmissionRow) => (s.recommended === 'irrigation' ? 'مياه ري' : 'مغنيسيوم');
+  const word = (s: SubmissionRow) => pw(s.recommended === 'irrigation' ? 'irrigation' : 'mg');
   const fresh: PipelineItem[] = subs.filter((s) => s.status === 'verification_requested' && !s.has_lab)
-    .map((s) => ({ code: s.code, label: `${word(s)} · ${s.org_name}`, sub: `RVI أولي ${s.rvi}`, href: `/admin/verify/${s.code}` }));
+    .map((s) => ({ code: s.code, label: `${word(s)} · ${dx(s.org_name)}`, sub: t(`RVI أولي ${s.rvi}`, `Preliminary RVI ${s.rvi}`), href: `/admin/verify/${s.code}` }));
   const lab: PipelineItem[] = subs.filter((s) => (s.status === 'verification_requested' && s.has_lab) || s.status === 'verified' || s.status === 'remeasure')
     .map((s) => {
       const d = Math.min(5, days(s.requested_at));
       const ar = new Intl.NumberFormat('ar-SA-u-nu-arab', { maximumFractionDigits: 1 });
       const review = s.status === 'verification_requested' && s.max_diff !== null && Number(s.max_diff) > A.rvi.labTarget;
       return {
-        code: s.code, label: `${word(s)} · ${s.org_name}`, href: `/admin/verify/${s.code}`, pct: Math.round((d / 5) * 100), review,
-        sub: s.status === 'verified' ? 'معتمدة · جاهزة للنشر'
+        code: s.code, label: `${word(s)} · ${dx(s.org_name)}`, href: `/admin/verify/${s.code}`, pct: Math.round((d / 5) * 100), review, verified: s.status === 'verified',
+        sub: en
+          ? (s.status === 'verified' ? 'Approved · ready to publish'
+            : s.status === 'remeasure' ? 'Waiting for re-measurement'
+            : review ? `Sensor vs lab difference ${fmt(Number(s.max_diff), 1)}% · above the ±10% target`
+            : `Day ${d} of 5`)
+          : s.status === 'verified' ? 'معتمدة · جاهزة للنشر'
           : s.status === 'remeasure' ? 'بانتظار إعادة القياس'
           : review ? `الفرق بين الحساس والمختبر ${ar.format(Number(s.max_diff))}٪ · فوق المستهدف ±10٪`
           : `اليوم ${ar.format(d)} من ٥`,
       };
     });
   const published: PipelineItem[] = opps.map((o) => ({
-    code: o.code, label: `${productWord(o.product)} · ${o.region}`, href: `/market/${o.code}`,
-    sub: !o.interested ? 'لا اهتمام حتى الآن' : o.interested === 1 ? 'جهة مهتمة واحدة' : o.interested === 2 ? 'جهتان مهتمتان'
+    code: o.code, label: `${pw(o.product)} · ${dx(o.region)}`, href: `/market/${o.code}`,
+    sub: en ? (!o.interested ? 'No interest yet' : o.interested === 1 ? '1 interested party' : `${o.interested} interested parties`) : !o.interested ? 'لا اهتمام حتى الآن' : o.interested === 1 ? 'جهة مهتمة واحدة' : o.interested === 2 ? 'جهتان مهتمتان'
       : `${new Intl.NumberFormat('ar-SA-u-nu-arab').format(o.interested)} ${o.interested <= 10 ? 'جهات مهتمة' : 'جهة مهتمة'}`,
   }));
   const nda: PipelineItem[] = ints.filter((i) => i.stage === 'approved' || i.stage === 'nda_signed').map((i) => ({
-    code: i.code, id: i.id, label: `${productWord(i.product)} ↔ ${i.partner}`, sub: i.stage === 'approved' ? 'بانتظار توقيع الشركة' : 'تم التوقيع · تفاوض',
+    code: i.code, id: i.id, label: `${pw(i.product)} ↔ ${dx(i.partner)}`, sub: i.stage === 'approved' ? t('بانتظار توقيع الشركة', 'Waiting for the company to sign') : t('تم التوقيع · تفاوض', 'Signed · negotiating'),
   }));
   const deal: PipelineItem[] = ints.filter((i) => i.stage === 'deal').map((i) => ({
-    code: i.code, id: i.id, label: `${productWord(i.product)} ↔ ${i.partner}`,
-    sub: i.commission ? `عمولة ${fmt(Number(i.commission))} ريال` : 'عمولة مستحقة · أدخل قيمة الصفقة',
+    code: i.code, id: i.id, label: `${pw(i.product)} ↔ ${dx(i.partner)}`,
+    sub: i.commission ? t(`عمولة ${fmt(Number(i.commission))} ريال`, `Fee SAR ${fmt(Number(i.commission))}`) : t('عمولة مستحقة · أدخل قيمة الصفقة', 'Fee due · enter the deal value'),
     dealValue: i.deal_value ? Number(i.deal_value) : null, commission: i.commission ? Number(i.commission) : null,
   }));
 
@@ -245,8 +254,10 @@ export async function pipelineData() {
         oppCode: target.code,
         product: target.product === 'irrigation' ? 'Water' : target.product === 'ca' ? 'Ca' : target.product === 'nacl' ? 'NaCl' : 'Mg',
         partners: top.map((r) => ({
-          name: r.partner.org_name || r.partner.name, score: r.score,
-          sub: r.partner.history.some((h) => h.product === target.product) ? `سبق أن أبدت اهتمامًا ${({ mg: 'بالمغنيسيوم', ca: 'بالكالسيوم', nacl: 'بكلوريد الصوديوم', irrigation: 'بمياه الري' } as Record<string, string>)[target.product]}` : r.partner.history.length ? 'شريك نشط في السوق' : 'شريك مسجّل · لم يُبدِ اهتمامًا بعد',
+          name: dx(r.partner.org_name || r.partner.name), score: r.score,
+          sub: en
+            ? (r.partner.history.some((h) => h.product === target.product) ? `Has shown interest in ${productWordEn(target.product).toLowerCase()} before` : r.partner.history.length ? 'Active in the marketplace' : 'Registered partner · no interest yet')
+            : r.partner.history.some((h) => h.product === target.product) ? `سبق أن أبدت اهتمامًا ${({ mg: 'بالمغنيسيوم', ca: 'بالكالسيوم', nacl: 'بكلوريد الصوديوم', irrigation: 'بمياه الري' } as Record<string, string>)[target.product]}` : r.partner.history.length ? 'شريك نشط في السوق' : 'شريك مسجّل · لم يُبدِ اهتمامًا بعد',
         })),
         allSent: top.every((r) => r.sent),
       };
@@ -255,8 +266,8 @@ export async function pipelineData() {
 
   const queue = [...fresh, ...lab].slice(0, 3).map((i) => ({ ...i }));
   return {
-    quarter: q.label,
-    kpis: { awaiting: fresh.length + lab.filter((l) => !l.sub.startsWith('معتمدة')).length, published: opps.length, ndas: nda.length, deals: deal.length },
+    quarter: t(q.label, q.labelEn),
+    kpis: { awaiting: fresh.length + lab.filter((l) => !l.verified).length, published: opps.length, ndas: nda.length, deals: deal.length },
     revenue: {
       evaluation, subscriptions, commission: commissionSum, total: evaluation + subscriptions + commissionSum,
       newPlants: plants?.fresh ?? 0, plants: plants?.total ?? 0, dealsWithValue: comm?.n ?? 0,

@@ -8,7 +8,7 @@ import { HttpError } from '@/lib/http';
 import type { Session } from '@/lib/auth/session';
 import { rankPartners, type Product } from '@/lib/ai/matching';
 import { notify, teamEmail } from '@/lib/email/send';
-import { tpl } from '@/lib/email/templates';
+import { tpl, type Contact } from '@/lib/email/templates';
 
 export type Stage = 'interest' | 'approved' | 'nda_signed' | 'deal' | 'declined';
 
@@ -79,7 +79,7 @@ export async function expressInterest(partner: Session, code: string, message: s
      on conflict (opportunity_id, partner_id) do nothing returning id, stage`, [opp.id, partner.uid, msg, score]);
   if (!ins) return (await one<{ id: string; stage: Stage }>(`select id, stage from interests where opportunity_id = $1 and partner_id = $2`, [opp.id, partner.uid]))!;
   const owner = await one<{ email: string }>(`select email from users where id = $1`, [opp.owner_id]);
-  await notify(tpl.newInterest(owner!.email, code, 'جهة موثّقة لدى Reject2Value', msg));
+  await notify(tpl.newInterest(owner!.email, code, msg));
   return ins;
 }
 
@@ -90,8 +90,8 @@ interface Row {
   owner_confirmed_at: string | null; partner_confirmed_at: string | null;
 }
 
-const contacts = (u: { org_name: string; name: string; phone: string; email: string }): [string, string][] =>
-  [['الجهة', u.org_name], ['جهة التواصل', u.name], ['الجوال', u.phone || '—'], ['البريد', u.email]];
+const contacts = (u: { org_name: string; name: string; phone: string; email: string }): Contact =>
+  ({ org: u.org_name, name: u.name, phone: u.phone, email: u.email });
 
 /** Move a deal room forward. Repeats of an action already taken are no-ops; out-of-order actions are 409. */
 export async function transition(interestId: string, actor: Session, action: Action): Promise<{ id: string; stage: Stage }> {
@@ -156,7 +156,7 @@ export async function transition(interestId: string, actor: Session, action: Act
     }
     return done((await load())!);
   }
-  await notify(isOwner ? tpl.dealPending(partner.email, r.code, 'المحطة') : tpl.dealPending(owner.email, r.code, 'الشريك'));
+  await notify(isOwner ? tpl.dealPending(partner.email, r.code, true) : tpl.dealPending(owner.email, r.code, false));
   return done(upd);
 }
 

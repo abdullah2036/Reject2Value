@@ -14,12 +14,12 @@ export function commission(value: number): number {
 }
 
 /** Current calendar quarter in Arabia Standard Time. */
-export function currentQuarter(now = new Date()): { start: Date; end: Date; label: string } {
+export function currentQuarter(now = new Date()): { start: Date; end: Date; label: string; labelEn: string } {
   const k = new Date(now.getTime() + 3 * 3600 * 1000);
   const y = k.getUTCFullYear(), q = Math.floor(k.getUTCMonth() / 3);
   const start = new Date(Date.UTC(y, q * 3, 1) - 3 * 3600 * 1000);
   const end = new Date(Date.UTC(y, q * 3 + 3, 1) - 3 * 3600 * 1000);
   const names = ['الأول', 'الثاني', 'الثالث', 'الرابع'];
   const yAr = new Intl.NumberFormat('ar-SA-u-nu-arab', { useGrouping: false }).format(y);
-  return { start, end, label: `الربع ${names[q]} ${yAr}` };
+  return { start, end, label: `الربع ${names[q]} ${yAr}`, labelEn: `Q${q + 1} ${y}` };
 }

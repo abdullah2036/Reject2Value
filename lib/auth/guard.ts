@@ -4,6 +4,8 @@ import { redirect } from 'next/navigation';
 import { NextResponse } from 'next/server';
 import { readSessionToken, SESSION_COOKIE, type Role, type Session } from './session';
 import { HttpError } from '@/lib/http';
+import { serverLang } from '@/lib/i18n-server';
+import { errorEn } from '@/lib/i18n-errors';
 import { one } from '@/lib/db';
 
 /** The signed-in user, or null. The account must still exist (deleted users and reset databases sign out). */
@@ -39,16 +41,30 @@ export async function requireRole(...roles: Role[]): Promise<Session> {
   return s;
 }
 
+/** Error responses in the interface language of the request. */
+async function inLang(res: Response): Promise<Response> {
+  if (res.status < 400 || !res.headers.get('content-type')?.includes('json') || (await serverLang()) !== 'en') return res;
+  const body = await res.clone().json().catch(() => null) as { error?: unknown } | null;
+  if (!body || typeof body.error !== 'string') return res;
+  const headers = new Headers(res.headers);
+  headers.delete('content-length');
+  return new Response(JSON.stringify({ ...body, error: errorEn(body.error) }), { status: res.status, headers });
+}
+
 /** Wrap a route handler: HttpError -> JSON error response; anything else -> 500. */
 export function route<A extends unknown[]>(fn: (...args: A) => Promise<Response>) {
   return async (...args: A): Promise<Response> => {
+    let res: Response;
     try {
-      return await fn(...args);
+      res = await fn(...args);
     } catch (e) {
-      if (e instanceof HttpError) return NextResponse.json({ ok: false, error: e.message }, { status: e.status });
-      console.error(e);
-      return NextResponse.json({ ok: false, error: 'حدث خطأ غير متوقع، حاول مرة أخرى' }, { status: 500 });
+      if (e instanceof HttpError) res = NextResponse.json({ ok: false, error: e.message }, { status: e.status });
+      else {
+        console.error(e);
+        res = NextResponse.json({ ok: false, error: 'حدث خطأ غير متوقع، حاول مرة أخرى' }, { status: 500 });
+      }
     }
+    return inLang(res);
   };
 }
 

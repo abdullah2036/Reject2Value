@@ -6,6 +6,7 @@ export async function postJson<T = Record<string, unknown>>(url: string, body?: 
     const data = await res.json().catch(() => ({}));
     return { ok: res.ok && data.ok !== false, ...data };
   } catch {
-    return { ok: false, error: 'تعذّر الاتصال بالخادم، تحقق من الإنترنت وأعد المحاولة' } as { ok: boolean; error?: string } & T;
+    const en = typeof document !== 'undefined' && document.documentElement.lang === 'en';
+    return { ok: false, error: en ? 'We couldn\'t reach the server. Check your connection and try again' : 'تعذّر الاتصال بالخادم، تحقق من الإنترنت وأعد المحاولة' } as { ok: boolean; error?: string } & T;
   }
 }
