@@ -6,6 +6,7 @@ import { AUTH_ERRORS } from '@/lib/auth/messages';
 import { one } from '@/lib/db';
 import type { Purpose } from '@/lib/auth/codes';
 import { safeNext } from '@/lib/auth/next';
+import { EXPLORE_COOKIE } from '@/lib/auth/explore';
 
 export const POST = route(async (req: Request) => {
   const { email, purpose, code, next } = await readJson<{ email: string; purpose: Purpose; code: string; next?: string }>(req);
@@ -23,5 +24,6 @@ export const POST = route(async (req: Request) => {
   }
   const res = NextResponse.json({ ok: true, redirect });
   res.cookies.set(SESSION_COOKIE, await createSessionToken(s), cookieOptions(s.role));
+  res.cookies.set(EXPLORE_COOKIE, '', { path: '/', maxAge: 0 });
   return res;
 });

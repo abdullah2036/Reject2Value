@@ -36,10 +36,10 @@ function saudiDate(d = new Date()): string {
   return `${k.getUTCFullYear()}-${String(k.getUTCMonth() + 1).padStart(2, '0')}${String(k.getUTCDate()).padStart(2, '0')}`;
 }
 
-export async function createSubmission(
-  ownerId: string,
-  input: { rows: unknown; source: 'excel' | 'manual' | 'sensor'; fileName?: string | null; plantType?: 'seawater' | 'brackish'; isDemo?: boolean; createdAt?: Date },
-): Promise<{ code: string; analysis: Analysis }> {
+/** Validates the rows and runs the analysis without saving anything (used by the import and by the trial while exploring). */
+export function prepareAnalysis(input: { rows: unknown; source: 'excel' | 'manual' | 'sensor'; plantType?: 'seawater' | 'brackish' }): {
+  rows: SampleRow[]; plantType: 'seawater' | 'brackish'; analysis: Analysis;
+} {
   const rows = cleanRows(input.rows);
   if (!rows.length) throw new HttpError(400, 'لا توجد صفوف صالحة للاستيراد');
   if (rows.length > MAX_ROWS) throw new HttpError(400, `الحد الأقصى ${MAX_ROWS.toLocaleString('en-US')} صف في الملف الواحد`);
@@ -53,6 +53,14 @@ export async function createSubmission(
   } catch (e) {
     throw new HttpError(400, (e as Error).message);
   }
+  return { rows, plantType, analysis };
+}
+
+export async function createSubmission(
+  ownerId: string,
+  input: { rows: unknown; source: 'excel' | 'manual' | 'sensor'; fileName?: string | null; plantType?: 'seawater' | 'brackish'; isDemo?: boolean; createdAt?: Date },
+): Promise<{ code: string; analysis: Analysis }> {
+  const { rows, plantType, analysis } = prepareAnalysis(input);
   const created = input.createdAt ?? new Date();
   const day = saudiDate(created);
   for (let attempt = 0; attempt < 6; attempt++) {

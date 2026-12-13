@@ -161,13 +161,15 @@ export async function transition(interestId: string, actor: Session, action: Act
 }
 
 /** The plant's offers screen: its opportunities, their interests, and performance. */
-export async function ownerOffers(ownerId: string) {
+export async function ownerOffers(ownerId: string, opts: { sampleOnly?: boolean } = {}) {
   const opps = await query<{ id: string; code: string; title: string; product: Product; region: string; views: number; published_at: string }>(
     `select id, code, title, product, region, views, published_at from opportunities where owner_id = $1 order by published_at desc`, [ownerId]);
   const out = [];
   for (const o of opps) {
     const rows = await query<InterestView & { partner_id: string }>(
-      `select ${INT_COLS}, i.partner_id from interests i where i.opportunity_id = $1 and i.stage <> 'declined' order by i.match_score desc nulls last, i.created_at`, [o.id]);
+      `select ${INT_COLS}, i.partner_id from interests i join users p on p.id = i.partner_id
+       where i.opportunity_id = $1 and i.stage <> 'declined' and (not $2 or p.is_demo)
+       order by i.match_score desc nulls last, i.created_at`, [o.id, !!opts.sampleOnly]);
     const interests = [];
     for (const r of rows) {
       const { partner_id, ...rest } = r;

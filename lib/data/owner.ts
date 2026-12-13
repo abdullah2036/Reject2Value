@@ -3,19 +3,23 @@ import { query, one } from '@/lib/db';
 
 export interface OfferPreview { opp_code: string; opp_title: string; stage: string; match_score: number | null; created_at: string }
 
+/** With sampleOnly (exploring), only interests from sample companies count, so a real company's activity on a sample
+ *  listing is never shown to a visitor. */
+export interface OfferScope { sampleOnly?: boolean }
+
 /** Latest interests on this owner's opportunities that still need the owner's attention. */
-export async function offersPreview(ownerId: string, limit = 2): Promise<OfferPreview[]> {
+export async function offersPreview(ownerId: string, limit = 2, opts: OfferScope = {}): Promise<OfferPreview[]> {
   return query<OfferPreview>(
     `select o.code as opp_code, o.title as opp_title, i.stage, i.match_score, i.created_at
-     from interests i join opportunities o on o.id = i.opportunity_id
-     where o.owner_id = $1 and i.stage in ('interest', 'approved', 'nda_signed')
-     order by i.created_at desc limit $2`, [ownerId, limit]);
+     from interests i join opportunities o on o.id = i.opportunity_id join users p on p.id = i.partner_id
+     where o.owner_id = $1 and i.stage in ('interest', 'approved', 'nda_signed') and (not $3 or p.is_demo)
+     order by i.created_at desc limit $2`, [ownerId, limit, !!opts.sampleOnly]);
 }
 
-export async function pendingOffersCount(ownerId: string): Promise<number> {
+export async function pendingOffersCount(ownerId: string, opts: OfferScope = {}): Promise<number> {
   const r = await one<{ c: number }>(
-    `select count(*)::int as c from interests i join opportunities o on o.id = i.opportunity_id
-     where o.owner_id = $1 and i.stage = 'interest'`, [ownerId]);
+    `select count(*)::int as c from interests i join opportunities o on o.id = i.opportunity_id join users p on p.id = i.partner_id
+     where o.owner_id = $1 and i.stage = 'interest' and (not $2 or p.is_demo)`, [ownerId, !!opts.sampleOnly]);
   return r?.c ?? 0;
 }
 

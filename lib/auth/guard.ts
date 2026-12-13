@@ -3,6 +3,8 @@ import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { NextResponse } from 'next/server';
 import { readSessionToken, SESSION_COOKIE, type Role, type Session } from './session';
+import { EXPLORE_COOKIE, asExploreRole, type ExploreRole } from './explore';
+import { sampleSession } from './sample';
 import { HttpError } from '@/lib/http';
 import { serverLang } from '@/lib/i18n-server';
 import { errorEn } from '@/lib/i18n-errors';
@@ -25,6 +27,36 @@ export async function pageSession(...roles: Role[]): Promise<Session> {
     redirect(s ? homeFor(s.role) : '/signup?mode=login');
   }
   return s;
+}
+
+/** The explore role the visitor picked, when they are not signed in. */
+async function explorer(): Promise<ExploreRole | null> {
+  return asExploreRole((await cookies()).get(EXPLORE_COOKIE)?.value);
+}
+
+/** For facility pages: the signed-in owner, or the sample plant for a facility explorer (read-only). */
+export async function ownerView(): Promise<{ s: Session; explore: boolean }> {
+  const s = await getSession();
+  if (s) return { s: await pageSession('owner'), explore: false };
+  const role = await explorer();
+  if (role === 'partner') redirect('/market');
+  if (role === 'owner') {
+    const sample = await sampleSession('owner');
+    if (sample) return { s: sample, explore: true };
+    redirect('/signup?role=owner');
+  }
+  return { s: await pageSession('owner'), explore: false };
+}
+
+/** For marketplace pages: the signed-in user, the sample company for a company explorer, or a plain visitor. */
+export async function marketView(): Promise<{ s: Session | null; explore: boolean }> {
+  const s = await getSession();
+  if (s) return { s, explore: false };
+  if ((await explorer()) === 'partner') {
+    const sample = await sampleSession('partner');
+    if (sample) return { s: sample, explore: true };
+  }
+  return { s: null, explore: false };
 }
 
 export function homeFor(role: Role): string {
