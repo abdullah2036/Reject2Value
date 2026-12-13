@@ -30,7 +30,7 @@ export function OwnerClient({ user, data: saved, trial = false }: { user: UserVa
   const [tried, setTried] = useState<OwnerData | null>(null);
   useEffect(() => {
     const r = trial ? readTrial() : null;
-    setTried(r ? { ...saved, code: '', createdAt: r.at, status: 'analyzed', analysis: r.analysis, oppCode: null, remeasureReason: null, offers: [], offersBadge: 0 } : null);
+    setTried(r ? { ...saved, createdAt: r.at, status: 'analyzed', analysis: r.analysis, oppCode: null, remeasureReason: null, offers: [], offersBadge: 0 } : null);
   }, [trial, saved]);
   const data = tried ?? saved;
   const cost = t(COST, ['', 'Low', 'Medium', 'High']), ret = t(RET, ['', 'Low', 'Medium', 'High']);
