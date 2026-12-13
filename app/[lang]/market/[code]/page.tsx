@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { after } from 'next/server';
 import { OppClient } from '@/components/screens/OppClient';
-import { getSession } from '@/lib/auth/guard';
+import { marketView } from '@/lib/auth/guard';
 import { userVals, visitorVals } from '@/components/ui/user';
 import { serverLang } from '@/lib/i18n-server';
 import { getOpportunity, countView } from '@/lib/data/deals';
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ code: str
 
 export default async function Page({ params }: { params: Promise<{ code: string }> }) {
   const code = decodeURIComponent((await params).code);
-  const s = await getSession();
+  const { s } = await marketView();
   const o = await getOpportunity(code, s);
   if (!o) notFound();
   // count the view after the page has been sent, so it never delays it

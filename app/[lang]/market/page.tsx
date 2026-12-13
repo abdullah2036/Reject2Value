@@ -1,5 +1,5 @@
 import { MarketClient } from '@/components/screens/MarketClient';
-import { getSession } from '@/lib/auth/guard';
+import { marketView } from '@/lib/auth/guard';
 import { userVals, visitorVals } from '@/components/ui/user';
 import { serverLang } from '@/lib/i18n-server';
 import { listOpportunities, partnerInterests } from '@/lib/data/deals';
@@ -9,7 +9,7 @@ export const generateMetadata = titled('سوق الفرص', 'Marketplace');
 export const dynamic = 'force-dynamic';
 
 export default async function Page() {
-  const s = await getSession();
+  const { s } = await marketView();
   const [opps, mine] = await Promise.all([
     listOpportunities({}),
     s?.role === 'partner' ? partnerInterests(s.uid) : Promise.resolve([]),

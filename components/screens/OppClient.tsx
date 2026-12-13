@@ -43,7 +43,7 @@ export function OppClient({ user, signedIn, role, initial }: { user: UserVals; s
     setBusy(true); setError('');
     const r = await postJson(url, body);
     setBusy(false);
-    if (!r.ok) { setError(r.error || t("تعذّر تنفيذ الإجراء", "Couldn't complete that action")); return; }
+    if (!r.ok) { if (!r.needAccount) setError(r.error || t("تعذّر تنفيذ الإجراء", "Couldn't complete that action")); return; }
     router.refresh();
   };
 

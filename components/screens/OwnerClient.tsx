@@ -9,6 +9,7 @@ import type { Analysis } from '@/lib/ai/analyze';
 import { faoLabel } from '@/lib/ai/labels';
 import { useLang } from '@/components/ui/lang';
 import { reasonPartsEn } from '@/lib/i18n-data';
+import { readTrial } from '@/components/explore/state';
 
 export interface OwnerData {
   code: string; createdAt: string; status: 'analyzed' | 'verification_requested' | 'verified' | 'remeasure' | 'published';
@@ -23,8 +24,15 @@ const RET = ['', 'منخفض', 'متوسط', 'مرتفع'];
 const ION_REF: Record<string, number> = { mg: 8800, ca: 8200, na: 39000, cl: 39000, so4: 39000 };
 const ION_LABEL: Record<string, string> = { mg: 'Mg²⁺', ca: 'Ca²⁺', na: 'Na⁺', cl: 'Cl⁻', so4: 'SO₄²⁻' };
 
-export function OwnerClient({ user, data }: { user: UserVals; data: OwnerData }) {
+export function OwnerClient({ user, data: saved, trial = false }: { user: UserVals; data: OwnerData; trial?: boolean }) {
   const { t, d, en } = useLang();
+  // a trial run while exploring is kept only in this tab; without it the sample plant's saved result shows
+  const [tried, setTried] = useState<OwnerData | null>(null);
+  useEffect(() => {
+    const r = trial ? readTrial() : null;
+    setTried(r ? { ...saved, code: '', createdAt: r.at, status: 'analyzed', analysis: r.analysis, oppCode: null, remeasureReason: null, offers: [], offersBadge: 0 } : null);
+  }, [trial, saved]);
+  const data = tried ?? saved;
   const cost = t(COST, ['', 'Low', 'Medium', 'High']), ret = t(RET, ['', 'Low', 'Medium', 'High']);
   const router = useRouter();
   const tour = useTour();
@@ -71,7 +79,7 @@ export function OwnerClient({ user, data }: { user: UserVals; data: OwnerData })
 
   const vals = {
     user, ...tour,
-    code: data.code, dateText: date, target,
+    code: tried ? t("تجربة · غير محفوظة", "Trial · not saved") : data.code, dateText: date, target,
     rvi: v, heading: done ? t("نتيجة التحليل جاهزة", "Your analysis is ready") : t("جاري تحليل العيّنة…", "Analyzing your sample…"),
     ringBg: `conic-gradient(#7ADBE7, #3FBFFF ${v * 0.3}%, #1971E5 ${v * 0.65}%, #07DDB9 ${v}%, rgba(255,255,255,0.08) ${v}% 100%)`,
     decOp: done ? 1 : 0.15, decY: done ? 0 : 12, replay: run,
@@ -96,7 +104,7 @@ export function OwnerClient({ user, data }: { user: UserVals; data: OwnerData })
       setBusy(true); setError('');
       const r = await postJson(`/api/submissions/${encodeURIComponent(data.code)}/request`);
       setBusy(false);
-      if (!r.ok) { setError(r.error || t("تعذّر الإرسال", "Couldn't send it")); return; }
+      if (!r.ok) { if (!r.needAccount) setError(r.error || t("تعذّر الإرسال", "Couldn't send it")); return; }
       router.refresh();
     },
     requested: data.status !== 'analyzed', notRequested: data.status === 'analyzed',

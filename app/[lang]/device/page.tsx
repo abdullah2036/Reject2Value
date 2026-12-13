@@ -1,5 +1,5 @@
 import { DeviceClient } from '@/components/screens/DeviceClient';
-import { pageSession } from '@/lib/auth/guard';
+import { ownerView } from '@/lib/auth/guard';
 import { userVals } from '@/components/ui/user';
 import { serverLang } from '@/lib/i18n-server';
 import { getSubmission } from '@/lib/data/submissions';
@@ -10,7 +10,7 @@ export const generateMetadata = titled('وحدة القياس', 'Measurement uni
 export const dynamic = 'force-dynamic';
 
 export default async function Page() {
-  const s = await pageSession('owner');
+  const { s } = await ownerView();
   const sub = await getSubmission(s.uid);
   const dev = await one<{ calibrated_at: string | null }>(`select calibrated_at from device_state where owner_id = $1`, [s.uid]);
   const lab = sub ? await one<{ mg: number | null; diffs: { mg?: number; ec?: number } | null }>(`select mg, diffs from lab_results where submission_id = $1`, [sub.id]) : null;

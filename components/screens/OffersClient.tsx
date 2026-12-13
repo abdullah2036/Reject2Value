@@ -40,7 +40,7 @@ export function OffersClient({ user, initial, focus }: { user: UserVals; initial
     setBusy(true); setError('');
     const r = await postJson(`/api/interests/${id}/${action}`);
     setBusy(false);
-    if (!r.ok) { setError(r.error || t("تعذّر تنفيذ الإجراء", "Couldn't complete that action")); return; }
+    if (!r.ok) { if (!r.needAccount) setError(r.error || t("تعذّر تنفيذ الإجراء", "Couldn't complete that action")); return; }
     router.refresh();
   };
   const days = opp?.stats.days ?? 0;

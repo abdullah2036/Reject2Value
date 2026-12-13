@@ -4,6 +4,8 @@ import { useRouter } from 'next/navigation';
 import { UploadView } from '@/components/views/UploadView';
 import { useTour } from '@/components/hooks/useTour';
 import { postJson } from '@/components/ui/api';
+import { saveTrial } from '@/components/explore/state';
+import type { Analysis } from '@/lib/ai/analyze';
 import type { UserVals } from '@/components/ui/user';
 import { parseSheet, applyFixes, FIELD_LABELS, FIELD_LABELS_EN, ROW_MESSAGES_EN, CORE_FIELDS, TEMPLATE_HEADERS, toNumber, type Field, type ParsedRow } from '@/lib/ai/columns';
 import { useLang } from '@/components/ui/lang';
@@ -25,7 +27,7 @@ function toSample(r: ParsedRow) {
   };
 }
 
-export function UploadClient({ user }: { user: UserVals }) {
+export function UploadClient({ user, explore = false }: { user: UserVals; explore?: boolean }) {
   const { t } = useLang();
   const router = useRouter();
   const tour = useTour();
@@ -111,9 +113,15 @@ export function UploadClient({ user }: { user: UserVals }) {
 
   const submitRows = async (list: Record<string, unknown>[], source: 'excel' | 'manual', name?: string) => {
     setBusy(true); setError('');
+    if (explore) {
+      const r = await postJson<{ analysis: Analysis; rowCount: number }>('/api/explore/analyze', { rows: list, source });
+      if (r.ok) { saveTrial({ analysis: r.analysis, rowCount: r.rowCount, fileName: name ?? null, at: new Date().toISOString() }); router.push('/owner?trial=1'); return; }
+      setBusy(false); setError(r.error || t("تعذّر الاستيراد", "Import failed"));
+      return;
+    }
     const r = await postJson<{ code: string }>('/api/submissions', { rows: list, source, fileName: name });
     if (r.ok) { router.push(`/owner?s=${encodeURIComponent(r.code)}`); router.refresh(); return; }
-    setBusy(false); setError(r.error || t("تعذّر الاستيراد", "Import failed"));
+    setBusy(false); if (!r.needAccount) setError(r.error || t("تعذّر الاستيراد", "Import failed"));
   };
 
   // ---- manual entry
