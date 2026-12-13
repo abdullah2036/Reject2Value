@@ -132,9 +132,13 @@ export function SignupView({ v }: { v: any }) {
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E8B04B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
           {t("اسم جهتك لا يظهر لأي طرف قبل موافقتك وتوقيع اتفاقية السرية", "Your organization's name stays hidden from everyone until you approve and an NDA is signed")}
         </div>}
+        {v.note && <div style={{ display: "flex", alignItems: "center", gap: "10px", maxWidth: "900px", padding: "16px 18px", borderRadius: "16px", background: "rgba(255,255,255,0.06)", fontSize: "17px", lineHeight: "1.7", color: "#C9D8F2" }}>
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E8B04B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flex: "none" }}><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></svg>
+          {v.note}
+        </div>}
         <div style={{ display: "flex", gap: "14px", alignItems: "center", flexWrap: "wrap" }}>
           <a href="#" role="button" onClick={v.submit} aria-disabled={v.busy} style={{ display: "inline-flex", alignItems: "center", height: "60px", padding: "0 36px", borderRadius: "14px", background: "#1971E5", color: "#FFFFFF", textDecoration: "none", fontWeight: "700", fontSize: "19px", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.5), 0 12px 26px rgba(25,113,229,0.4)", opacity: v.busy ? 0.7 : 1, cursor: v.busy ? "progress" : "pointer" }}>{v.cta}</a>
-          {v.showForm && <a href="#" onClick={v.toggleMode} style={{ fontSize: "16px", padding: "12px 6px" }}>{v.altLabel}</a>}
+          {(v.showForm || v.altAlways) && <a href="#" onClick={v.toggleMode} style={{ fontSize: "16px", padding: "12px 6px" }}>{v.altLabel}</a>}
         </div>
       </main>
       {v.tip && (<>

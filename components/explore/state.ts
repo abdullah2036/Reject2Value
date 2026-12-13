@@ -4,6 +4,7 @@ import { EXPLORE_COOKIE, asExploreRole, type ExploreRole } from '@/lib/auth/expl
 import type { Analysis } from '@/lib/ai/analyze';
 
 export const NEED_ACCOUNT = 'rv:need-account';
+export const WALK = 'rv:walk';
 const TRIAL_KEY = 'rv-trial';
 
 export function isExploring(): ExploreRole | null {

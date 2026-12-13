@@ -237,7 +237,7 @@ export function LandingView({ v }: { v: any }) {
         </div>
         <div className="wrap" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "18px" }}>
           <div className="cta-row">
-            <Link className="cta p" href="/signup">{t("اكتشف المنصة", "Explore the platform")}</Link>
+            <Link className="cta p" href="/explore">{t("اكتشف المنصة", "Explore the platform")}</Link>
             <Link className="cta s" href="/signup?mode=login">{t("تسجيل الدخول", "Sign in")}</Link>
           </div>
           <span className="fine">{t("الرقم توضيحي من بيانات تجريبية", "Illustrative figure based on sample data")}</span>

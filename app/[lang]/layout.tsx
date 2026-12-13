@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import '../globals.css';
 import { LangProvider } from '@/components/ui/lang';
+import { ExploreLayer } from '@/components/explore/ExploreLayer';
 import { LANGS, dirOf, isLang, tr } from '@/lib/i18n';
 
 type Props = { children: React.ReactNode; params: Promise<{ lang: string }> };
@@ -37,7 +38,7 @@ export default async function RootLayout({ children, params }: Props) {
           href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
         />
       </head>
-      <body><LangProvider lang={lang}>{children}</LangProvider></body>
+      <body><LangProvider lang={lang}>{children}<ExploreLayer /></LangProvider></body>
     </html>
   );
 }

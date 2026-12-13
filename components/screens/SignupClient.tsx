@@ -9,6 +9,7 @@ import { useLang } from '@/components/ui/lang';
 
 const base = "font-family: inherit; text-align: start; cursor: pointer; border-radius: 24px; padding: 30px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; ";
 const ON = base + 'background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(7,221,185,0.08)); border: 2px solid #1971E5; box-shadow: 0 16px 34px rgba(25,113,229,0.2);';
+export const cardStyle = (on: boolean) => (on ? ON : OFF);
 const OFF = base + 'background: rgba(255,255,255,0.06); border: 2px solid rgba(122,219,231,0.2); box-shadow: none;';
 
 export function SignupClient({ initialRole, initialMode, next }: { initialRole: 'owner' | 'partner'; initialMode: 'signup' | 'login'; next?: string }) {
