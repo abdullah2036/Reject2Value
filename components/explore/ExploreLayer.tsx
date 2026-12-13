@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { useLang } from '@/components/ui/lang';
 import { isExploring, NEED_ACCOUNT, WALK } from './state';
+import { Walkthrough } from './Walkthrough';
 import type { ExploreRole } from '@/lib/auth/explore';
 
 // pages where exploring has nothing to show: the landing, sign-up, the explore entry and the team portal
@@ -21,7 +22,7 @@ const css = `.rv-xbar{position:fixed;inset-inline:0;bottom:0;z-index:70;box-sizi
 .rv-xbar .exit{background:transparent;border:0;color:#AFC3E6;font:600 14.5px 'IBM Plex Sans Arabic',sans-serif;padding:0 6px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.rv-xbar .exit:hover{color:#fff}
 .rv-xbar form{margin:0;display:inline-flex}
 @media (max-width:760px){.rv-xbar .long{display:none}.rv-xbar .short{display:inline}.rv-xbar .msg{font-size:14px}.rv-xbar .btn{height:38px;padding:0 12px;font-size:14px}.rv-xbar .acts{gap:6px}}
-@media (max-width:420px){.rv-xbar .msg{display:none}.rv-xbar .acts{flex:1 1 auto;justify-content:space-between}}
+@media (max-width:420px){.rv-xbar{gap:8px;padding-inline:12px}.rv-xbar .msg{font-size:13px}.rv-xbar .btn{padding:0 11px;font-size:13.5px}.rv-xbar .exit{font-size:13.5px;padding:0 2px}}
 .rv-xneed{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(4,11,48,.6);font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif}
 .rv-xneed .card{box-sizing:border-box;width:min(460px,100%);padding:28px;border-radius:22px;background:#fff;color:#0C1975;box-shadow:0 30px 70px rgba(4,11,48,.45);display:flex;flex-direction:column;gap:14px}
 .rv-xneed h2{margin:0;font-family:'Alexandria',sans-serif;font-weight:700;font-size:22px;line-height:1.45}
@@ -72,10 +73,11 @@ export function ExploreLayer() {
         </span>
         <span className="acts">
           <button type="button" className="btn line" onClick={() => window.dispatchEvent(new CustomEvent(WALK))}>{t("الجولة", "Tour")}</button>
-          <Link className="btn gold" href={`/signup?role=${role}`}>{t("أنشئ حسابك", "Create your account")}</Link>
+          <Link className="btn gold" href={`/signup?role=${role}`}><span className="long">{t("أنشئ حسابك", "Create your account")}</span><span className="short">{t("أنشئ حسابك", "Sign up")}</span></Link>
           <form action="/api/auth/logout" method="post"><button type="submit" className="exit">{t("خروج", "Exit")}</button></form>
         </span>
       </div>
+      <Walkthrough path={path} />
       {need && (
         <div className="rv-xneed" onClick={(e) => { if (e.target === e.currentTarget) setNeed(false); }}>
           <div className="card" role="dialog" aria-modal="true" aria-labelledby="rv-xneed-t">

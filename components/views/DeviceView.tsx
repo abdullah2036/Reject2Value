@@ -68,7 +68,7 @@ export function DeviceView({ v }: { v: any }) {
             {t("متصل · آخر قراءة قبل ", "Connected · last reading ")}{v.ago}{t(" ث", "s ago")}
           </span>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "18px" }}>
+        <div data-tour="live" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "18px" }}>
           {(v.tiles || []).map((s: any, $index: number) => (<Fragment key={$index}>
             <section style={{ borderRadius: "18px", background: "linear-gradient(180deg, #FFFFFF, #F7FAFE)", boxShadow: "0 1px 2px rgba(12,25,117,0.06), 0 22px 46px rgba(12,25,117,0.1)", padding: "22px", display: "flex", flexDirection: "column", gap: "10px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
@@ -88,7 +88,7 @@ export function DeviceView({ v }: { v: any }) {
           </Fragment>))}
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "18px" }}>
-          <section style={{ borderRadius: "18px", background: "linear-gradient(180deg, #FFFFFF, #F7FAFE)", boxShadow: "0 22px 46px rgba(12,25,117,0.1)", padding: "24px", display: "flex", flexDirection: "column", gap: "12px" }}>
+          <section data-tour="cal" style={{ borderRadius: "18px", background: "linear-gradient(180deg, #FFFFFF, #F7FAFE)", boxShadow: "0 22px 46px rgba(12,25,117,0.1)", padding: "24px", display: "flex", flexDirection: "column", gap: "12px" }}>
             <h2 style={{ margin: "0", fontFamily: "'Alexandria', sans-serif", fontWeight: "700", fontSize: "20px", color: "#0C1975" }}>{t("المعايرة", "Calibration")}</h2>
             <div style={{ display: "flex", justifyContent: "space-between", padding: "12px 14px", borderRadius: "14px", background: "#F3F7FD", fontSize: "17px" }}><span>{t("آخر معايرة", "Last calibration")}</span><b>{v.lastCal}</b></div>
             <div style={{ display: "flex", justifyContent: "space-between", padding: "12px 14px", borderRadius: "14px", background: "#F3F7FD", fontSize: "17px" }}><span>{t("محلول المعايرة", "Calibration solution")}</span><b>{t("ملوحة قريبة من الرجيع", "Salinity close to the brine")}</b></div>
@@ -103,7 +103,7 @@ export function DeviceView({ v }: { v: any }) {
               </span>
             </>)}
           </section>
-          <section style={{ borderRadius: "18px", background: "radial-gradient(circle at 20% 20%, #1C3F86, #0C1975 75%)", color: "#FFFFFF", boxShadow: "0 22px 46px rgba(12,25,117,0.3)", padding: "24px", display: "flex", flexDirection: "column", gap: "12px" }}>
+          <section data-tour="acc" style={{ borderRadius: "18px", background: "radial-gradient(circle at 20% 20%, #1C3F86, #0C1975 75%)", color: "#FFFFFF", boxShadow: "0 22px 46px rgba(12,25,117,0.3)", padding: "24px", display: "flex", flexDirection: "column", gap: "12px" }}>
             <h2 style={{ margin: "0", fontFamily: "'Alexandria', sans-serif", fontWeight: "700", fontSize: "20px" }}>{t("دقة الحساس مقارنة بالمختبر", "Sensor accuracy against the lab")}</h2>
             <div style={{ display: "flex", justifyContent: "space-between", padding: "12px 14px", borderRadius: "14px", background: "rgba(255,255,255,0.08)", fontSize: "17px" }}><span>{t("مغنيسيوم (ISE)", "Magnesium (ISE)")}</span><b style={{ color: "#7FF0DC" }}>{v.accMg}</b></div>
             <div style={{ display: "flex", justifyContent: "space-between", padding: "12px 14px", borderRadius: "14px", background: "rgba(255,255,255,0.08)", fontSize: "17px" }}><span>{t("الموصلية", "Conductivity")}</span><b style={{ color: "#7FF0DC" }}>{v.accEc}</b></div>
@@ -111,7 +111,7 @@ export function DeviceView({ v }: { v: any }) {
           </section>
         </div>
         <span style={{ fontSize: "15px", color: "#4A5B78" }}>{t("قراءات تجريبية لأغراض العرض", "Sample readings for demonstration")}</span>
-        <section className="fx" aria-label={t("نبض القراءات", "Reading pulse")}>
+        <section data-tour="pulse" className="fx" aria-label={t("نبض القراءات", "Reading pulse")}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
             <h2 className="fx-h">{t("نبض القراءات خلال الساعة الأخيرة", "Reading pulse over the last hour")}</h2>
             <span className="fx-live">{t("بث مباشر من الجهاز", "Live from the device")}</span>

@@ -70,7 +70,7 @@ export function UploadView({ v }: { v: any }) {
             <span style={{ fontSize: "16px", color: "#4A5B78" }}>{t("أضف عيّنة واحدة أو مئات العيّنات دفعة واحدة", "Add one sample or hundreds at once")}</span>
             <h1 style={{ margin: "0", fontFamily: "'Alexandria', sans-serif", fontWeight: "800", fontSize: "30px", color: "#0C1975" }}>{t("إضافة عيّنات", "Add samples")}</h1>
           </div>
-          <div role="tablist" aria-label={t("طريقة الإضافة", "How to add")} style={{ display: "flex", padding: "5px", borderRadius: "16px", background: "#FFFFFF", boxShadow: "0 8px 20px rgba(12,25,117,0.06)", flexWrap: "wrap" }}>
+          <div data-tour="methods" role="tablist" aria-label={t("طريقة الإضافة", "How to add")} style={{ display: "flex", padding: "5px", borderRadius: "16px", background: "#FFFFFF", boxShadow: "0 8px 20px rgba(12,25,117,0.06)", flexWrap: "wrap" }}>
             <button type="button" role="tab" aria-selected={v.tab === "excel"} onClick={v.tabExcel} style={v.tab === "excel" ? TAB_ON : TAB_OFF}>{t("رفع ملف Excel", "Upload an Excel file")}</button>
             <button type="button" role="tab" aria-selected={v.tab === "manual"} onClick={v.tabManual} style={v.tab === "manual" ? TAB_ON : TAB_OFF}>{t("إدخال يدوي", "Enter manually")}</button>
             <button type="button" role="tab" aria-selected={false} onClick={v.tabSensors} style={TAB_OFF}>{t("من الحساسات", "From sensors")}</button>
@@ -91,7 +91,7 @@ export function UploadView({ v }: { v: any }) {
         {v.isManual && v.manual}
         {v.error && <div role="alert" style={{ padding: "12px 16px", borderRadius: "14px", background: "#FDE8E4", color: "#A33A22", fontSize: "16px", fontWeight: "600" }}>{v.error}</div>}
         {v.isExcel && <div style={{ display: "flex", flexWrap: "wrap", gap: "20px", alignItems: "stretch" }}>
-          <section style={{ flex: "1 1 340px", minWidth: "0", display: "flex", flexDirection: "column", gap: "16px" }}>
+          <section data-tour="drop" style={{ flex: "1 1 340px", minWidth: "0", display: "flex", flexDirection: "column", gap: "16px" }}>
             <label htmlFor="up-file" onDragOver={v.dragOver} onDrop={v.drop} style={{ position: "relative", borderRadius: "18px", border: "2px dashed #7FD3E9", background: "linear-gradient(180deg, #F3FBFE, #E6F5FA)", boxShadow: "inset 0 1px 0 #FFFFFF", minHeight: "230px", padding: "24px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "10px", textAlign: "center", cursor: "pointer" }}>
               <span style={{ width: "70px", height: "70px", borderRadius: "18px", background: "linear-gradient(160deg, #4FE3C8, #1E9E5E)", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.5), 0 14px 28px rgba(30,158,94,0.35)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
@@ -132,13 +132,13 @@ export function UploadView({ v }: { v: any }) {
             </a>
           </section>
           {v.notReady && (<>
-            <section style={{ flex: "1.4 1 460px", minWidth: "0", borderRadius: "18px", border: "2px dashed #C9D6EE", padding: "24px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "8px", textAlign: "center", color: "#4A5B78", minHeight: "230px" }}>
+            <section data-tour="map" style={{ flex: "1.4 1 460px", minWidth: "0", borderRadius: "18px", border: "2px dashed #C9D6EE", padding: "24px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "8px", textAlign: "center", color: "#4A5B78", minHeight: "230px" }}>
               <span style={{ fontFamily: "'Alexandria', sans-serif", fontWeight: "700", fontSize: "19px", color: "#0C1975" }}>{t("مطابقة الأعمدة", "Column matching")}</span>
               <span style={{ fontSize: "17px", lineHeight: "1.7", maxWidth: "360px" }}>{v.mapHint}</span>
             </section>
           </>)}
           {v.isReady && (<>
-            <section style={{ flex: "1.4 1 460px", minWidth: "0", borderRadius: "18px", background: "linear-gradient(180deg, #FFFFFF, #F7FAFE)", boxShadow: "0 1px 2px rgba(12,25,117,0.06), 0 22px 46px rgba(12,25,117,0.1)", padding: "24px", display: "flex", flexDirection: "column", gap: "12px" }}>
+            <section data-tour="map" style={{ flex: "1.4 1 460px", minWidth: "0", borderRadius: "18px", background: "linear-gradient(180deg, #FFFFFF, #F7FAFE)", boxShadow: "0 1px 2px rgba(12,25,117,0.06), 0 22px 46px rgba(12,25,117,0.1)", padding: "24px", display: "flex", flexDirection: "column", gap: "12px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
                 <h2 style={{ margin: "0", fontFamily: "'Alexandria', sans-serif", fontWeight: "700", fontSize: "20px", color: "#0C1975" }}>{t("مطابقة الأعمدة", "Column matching")}</h2>
                 <span style={{ fontSize: "15px", color: "#0B8F6E" }}>{v.matchedText}</span>
@@ -207,7 +207,7 @@ export function UploadView({ v }: { v: any }) {
             </div>
           </section>
         </>)}
-        <section className="fx" aria-label={t("ماذا يحدث بعد الاستيراد", "What happens after import")}>
+        <section data-tour="after" className="fx" aria-label={t("ماذا يحدث بعد الاستيراد", "What happens after import")}>
           <h2 className="fx-h">{t("ماذا يحدث بعد الاستيراد", "What happens after import")}</h2>
           <div className="fx-grid">
             <div className="fx-tile" style={{ gap: "12px" }}>

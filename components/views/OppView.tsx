@@ -53,7 +53,7 @@ export function OppView({ v }: { v: any }) {
       </nav>
       <main style={{ flex: "999 1 560px", minWidth: "0", boxSizing: "border-box", paddingBlock: "32px 48px", paddingLeft: "max(20px, 3vw)", paddingRight: "max(20px, 3vw)", display: "flex", flexDirection: "column", gap: "22px" }}>
         <Link href="/market" style={{ alignSelf: "flex-start", fontSize: "16px" }}>{t("← العودة إلى سوق الفرص", "← Back to the marketplace")}</Link>
-        <section style={{ position: "relative", overflow: "hidden", borderRadius: "18px", background: "radial-gradient(circle at 15% 50%, #1C3F86 0%, #15307E 32%, #0C1975 60%, #08115A 100%)", color: "#FFFFFF", boxShadow: "0 30px 60px rgba(12,25,117,0.3)", padding: "30px", display: "flex", flexWrap: "wrap", gap: "28px", alignItems: "center" }}>
+        <section data-tour="hero" style={{ position: "relative", overflow: "hidden", borderRadius: "18px", background: "radial-gradient(circle at 15% 50%, #1C3F86 0%, #15307E 32%, #0C1975 60%, #08115A 100%)", color: "#FFFFFF", boxShadow: "0 30px 60px rgba(12,25,117,0.3)", padding: "30px", display: "flex", flexWrap: "wrap", gap: "28px", alignItems: "center" }}>
           <div style={{ flex: "1 1 360px", minWidth: "0", display: "flex", flexDirection: "column", gap: "12px" }}>
             <span style={{ fontSize: "16px", color: "#8FA6D0" }}><span dir="ltr">{v.code}</span>{v.verifiedText}</span>
             <h1 style={{ margin: "0", fontFamily: "'Alexandria', sans-serif", fontWeight: "800", fontSize: "32px", lineHeight: "1.3" }}>{v.title}</h1>
@@ -87,7 +87,7 @@ export function OppView({ v }: { v: any }) {
             </div>
           </div>
         </section>
-        <ol aria-label={t("مراحل الصفقة", "Deal stages")} style={{ listStyle: "none", margin: "0", padding: "16px 20px", borderRadius: "20px", background: "#FFFFFF", boxShadow: "0 10px 24px rgba(12,25,117,0.06)", display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: "10px" }}>
+        <ol data-tour="stages" aria-label={t("مراحل الصفقة", "Deal stages")} style={{ listStyle: "none", margin: "0", padding: "16px 20px", borderRadius: "20px", background: "#FFFFFF", boxShadow: "0 10px 24px rgba(12,25,117,0.06)", display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: "10px" }}>
           {(v.steps || []).map((s: any, $index: number) => (<Fragment key={$index}>
             <li style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
               <span style={{ height: "8px", borderRadius: "999px", background: s.bar }} />
@@ -98,7 +98,7 @@ export function OppView({ v }: { v: any }) {
         {v.error && <div role="alert" style={{ padding: "12px 16px", borderRadius: "14px", background: "#FDE8E4", color: "#A33A22", fontSize: "16px", fontWeight: "600" }}>{v.error}</div>}
         {v.note && <div style={{ padding: "14px 18px", borderRadius: "16px", background: "#FFFFFF", boxShadow: "0 10px 24px rgba(12,25,117,0.06)", fontSize: "17px", color: "#3D4F70" }}>{v.note}</div>}
         {v.at0 && (<>
-          <section style={{ borderRadius: "18px", background: "linear-gradient(180deg, #FFFFFF, #F7FAFE)", boxShadow: "0 22px 46px rgba(12,25,117,0.1)", padding: "26px", display: "flex", flexDirection: "column", gap: "14px" }}>
+          <section data-tour="interest" style={{ borderRadius: "18px", background: "linear-gradient(180deg, #FFFFFF, #F7FAFE)", boxShadow: "0 22px 46px rgba(12,25,117,0.1)", padding: "26px", display: "flex", flexDirection: "column", gap: "14px" }}>
             <h2 style={{ margin: "0", fontFamily: "'Alexandria', sans-serif", fontWeight: "700", fontSize: "21px", color: "#0C1975" }}>{t("أبدِ اهتمامك بهذه الفرصة", "Express interest in this opportunity")}</h2>
             <label htmlFor="op-msg" style={{ display: "flex", flexDirection: "column", gap: "8px", fontSize: "16px", fontWeight: "600" }}>
               {t("رسالة قصيرة إلى المحطة (تصلها دون الكشف عن اسم شركتك)", "A short note to the plant (they receive it without your company name)")}
@@ -175,7 +175,7 @@ export function OppView({ v }: { v: any }) {
             </div>
           </section>
         </>)}
-        <section className="fx" aria-label={t("لماذا هذه الفرصة موثوقة", "Why you can trust this opportunity")}>
+        <section data-tour="trust" className="fx" aria-label={t("لماذا هذه الفرصة موثوقة", "Why you can trust this opportunity")}>
           <h2 className="fx-h">{t("لماذا هذه الفرصة موثوقة", "Why you can trust this opportunity")}</h2>
           <p className="fx-sub">
             {t("مرّت الفرصة بأربع مراحل تحقق قبل وصولها إليك", "This opportunity passed four verification stages before reaching you")}

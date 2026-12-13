@@ -58,7 +58,7 @@ export function OffersView({ v }: { v: any }) {
           {(v.others || []).length > 0 && <span style={{ display: "flex", gap: "8px", flexWrap: "wrap", fontSize: "15px" }}>{v.others.map((x: any) => <Link key={x.code} href={x.href} style={{ padding: "3px 10px", borderRadius: "999px", background: x.active ? "#0C1975" : "#FFFFFF", color: x.active ? "#FFFFFF" : "#0C1975", textDecoration: "none", boxShadow: "0 4px 10px rgba(12,25,117,0.06)" }}><span dir="ltr">{x.code}</span></Link>)}</span>}
           <h1 style={{ margin: "0", fontFamily: "'Alexandria', sans-serif", fontWeight: "800", fontSize: "30px", color: "#0C1975" }}>{t("العروض على فرصك", "Offers on your opportunities")}</h1>
         </div>
-        <ol aria-label={t("مراحل الصفقة", "Deal stages")} style={{ listStyle: "none", margin: "0", padding: "16px 20px", borderRadius: "20px", background: "#FFFFFF", boxShadow: "0 10px 24px rgba(12,25,117,0.06)", display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: "10px" }}>
+        <ol data-tour="stages" aria-label={t("مراحل الصفقة", "Deal stages")} style={{ listStyle: "none", margin: "0", padding: "16px 20px", borderRadius: "20px", background: "#FFFFFF", boxShadow: "0 10px 24px rgba(12,25,117,0.06)", display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: "10px" }}>
           {(v.steps || []).map((s: any, $index: number) => (<Fragment key={$index}>
             <li style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
               <span style={{ height: "8px", borderRadius: "999px", background: s.bar }} />
@@ -67,7 +67,7 @@ export function OffersView({ v }: { v: any }) {
           </Fragment>))}
         </ol>
         {v.pending.length > 0 && (<>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "20px" }}>
+          <div data-tour="partners" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "20px" }}>
             {v.pending.map((x: any, i: number) => (
               <article key={x.id} style={{ borderRadius: "18px", background: "linear-gradient(180deg, #FFFFFF, #F7FAFE)", boxShadow: "0 1px 2px rgba(12,25,117,0.06), 0 22px 46px rgba(12,25,117,0.1)", padding: "26px", display: "flex", flexDirection: "column", gap: "14px" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
@@ -139,7 +139,7 @@ export function OffersView({ v }: { v: any }) {
         </Fragment>))}
         {v.empty && <div style={{ borderRadius: "18px", background: "#FFFFFF", boxShadow: "0 10px 24px rgba(12,25,117,0.06)", padding: "28px", fontSize: "17px", lineHeight: "1.8", color: "#3D4F70" }}>{v.empty}</div>}
         {v.error && <div role="alert" style={{ padding: "12px 16px", borderRadius: "14px", background: "#FDE8E4", color: "#A33A22", fontSize: "16px", fontWeight: "600" }}>{v.error}</div>}
-        <section className="fx" aria-label={t("أداء فرصتك", "Your opportunity's performance")}>
+        <section data-tour="perf" className="fx" aria-label={t("أداء فرصتك", "Your opportunity's performance")}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
             <h2 className="fx-h">{t("أداء فرصتك منذ النشر", "How your opportunity has done since publishing")}</h2>
             <span className="fx-live">{t("تُحدَّث لحظيًا", "Live")}</span>

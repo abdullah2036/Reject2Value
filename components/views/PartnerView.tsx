@@ -32,7 +32,7 @@ export function PartnerView({ v }: { v: any }) {
           </radialGradient>
         </defs>
       </svg>
-      <nav aria-label={t("القائمة", "Menu")} className="rv-nav" style={{ flex: "1 1 250px", boxSizing: "border-box", padding: "28px 18px", background: "linear-gradient(180deg,#040b30 0%,#061451 30%,#08185c 60%,#061048 85%,#040b33 100%)", color: "#D6E2F5", display: "flex", flexDirection: "column", gap: "6px" }}>
+      <nav data-tour="menu" aria-label={t("القائمة", "Menu")} className="rv-nav" style={{ flex: "1 1 250px", boxSizing: "border-box", padding: "28px 18px", background: "linear-gradient(180deg,#040b30 0%,#061451 30%,#08185c 60%,#061048 85%,#040b33 100%)", color: "#D6E2F5", display: "flex", flexDirection: "column", gap: "6px" }}>
         <div className="rv-logo" style={{ display: "flex", alignItems: "center", gap: "10px", padding: "0 10px 28px" }}>
           <svg aria-hidden="true" width="30" height="38" viewBox="0 0 64 80" style={{ overflow: "visible", filter: "drop-shadow(0 4px 8px rgba(0,0,0,0.4))" }}>
             <path d="M32 2 C32 2 4 36 4 52 A28 28 0 0 0 60 52 C60 36 32 2 32 2 Z" fill="url(#rvBase)" />
@@ -78,13 +78,13 @@ export function PartnerView({ v }: { v: any }) {
               </svg>
               {t("تصدير Excel", "Export to Excel")}
             </button>
-            <label htmlFor="pp-search" style={{ display: "flex", alignItems: "center", gap: "10px", height: "50px", padding: "0 16px", borderRadius: "14px", background: "#FFFFFF", boxShadow: "0 8px 20px rgba(12,25,117,0.06)", flex: "1 1 240px", minWidth: "0" }}>
+            <label data-tour="search" htmlFor="pp-search" style={{ display: "flex", alignItems: "center", gap: "10px", height: "50px", padding: "0 16px", borderRadius: "14px", background: "#FFFFFF", boxShadow: "0 8px 20px rgba(12,25,117,0.06)", flex: "1 1 240px", minWidth: "0" }}>
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A5B78" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
               <input id="pp-search" type="search" placeholder={t("ابحث بالمادة أو المنطقة", "Search by material or region")} aria-label={t("بحث", "Search")} value={v.q} onChange={v.setQ} style={{ fontFamily: "inherit", fontSize: "17px", border: "0", outline: "none", background: "transparent", flex: "1 1 auto", minWidth: "0", color: "#0A1640" }} />
             </label>
           </div>
         </div>
-        <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+        <div data-tour="filters" style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
           <button type="button" aria-pressed={v.product === "all"} onClick={v.pick("all")} style={v.product === "all" ? { fontFamily: "inherit", fontSize: "16px", fontWeight: "600", height: "42px", padding: "0 18px", borderRadius: "999px", border: "0", background: "radial-gradient(circle at 30% 20%, #1C3F86, #0C1975)", color: "#FFFFFF", boxShadow: "0 8px 18px rgba(12,25,117,0.3)" } : { fontFamily: "inherit", fontSize: "16px", height: "42px", padding: "0 18px", borderRadius: "999px", border: "0", background: "#FFFFFF", color: "#0A1640", boxShadow: "0 4px 12px rgba(12,25,117,0.06)" }}>{t("الكل", "All")}</button>
           <button type="button" aria-pressed={v.product === "mg"} onClick={v.pick("mg")} style={v.product === "mg" ? { fontFamily: "inherit", fontSize: "16px", fontWeight: "600", height: "42px", padding: "0 18px", borderRadius: "999px", border: "0", background: "radial-gradient(circle at 30% 20%, #1C3F86, #0C1975)", color: "#FFFFFF", boxShadow: "0 8px 18px rgba(12,25,117,0.3)" } : { fontFamily: "inherit", fontSize: "16px", height: "42px", padding: "0 18px", borderRadius: "999px", border: "0", background: "#FFFFFF", color: "#0A1640", boxShadow: "0 4px 12px rgba(12,25,117,0.06)" }}>{t("مغنيسيوم", "Magnesium")}</button>
           <button type="button" aria-pressed={v.product === "ca"} onClick={v.pick("ca")} style={v.product === "ca" ? { fontFamily: "inherit", fontSize: "16px", fontWeight: "600", height: "42px", padding: "0 18px", borderRadius: "999px", border: "0", background: "radial-gradient(circle at 30% 20%, #1C3F86, #0C1975)", color: "#FFFFFF", boxShadow: "0 8px 18px rgba(12,25,117,0.3)" } : { fontFamily: "inherit", fontSize: "16px", height: "42px", padding: "0 18px", borderRadius: "999px", border: "0", background: "#FFFFFF", color: "#0A1640", boxShadow: "0 4px 12px rgba(12,25,117,0.06)" }}>{t("كالسيوم", "Calcium")}</button>
@@ -94,7 +94,7 @@ export function PartnerView({ v }: { v: any }) {
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "22px", alignItems: "flex-start" }}>
           <div style={{ flex: "999 1 560px", minWidth: "0", display: "flex", flexDirection: "column", gap: "22px" }}>
-            {v.featured && <article style={{ position: "relative", overflow: "hidden", borderRadius: "18px", background: "radial-gradient(circle at 15% 50%, #1C3F86 0%, #15307E 32%, #0C1975 60%, #08115A 100%)", color: "#FFFFFF", boxShadow: "0 30px 60px rgba(12,25,117,0.3)", padding: "32px", display: "flex", flexWrap: "wrap", gap: "28px", alignItems: "center" }}>
+            {v.featured && <article data-tour="featured" style={{ position: "relative", overflow: "hidden", borderRadius: "18px", background: "radial-gradient(circle at 15% 50%, #1C3F86 0%, #15307E 32%, #0C1975 60%, #08115A 100%)", color: "#FFFFFF", boxShadow: "0 30px 60px rgba(12,25,117,0.3)", padding: "32px", display: "flex", flexWrap: "wrap", gap: "28px", alignItems: "center" }}>
               <div style={{ flex: "1 1 340px", minWidth: "0", display: "flex", flexDirection: "column", gap: "12px" }}>
                 <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
                   <span style={{ fontSize: "15px", fontWeight: "700", padding: "6px 12px", borderRadius: "999px", background: "linear-gradient(180deg, #FFE7A8, #E8B04B)", color: "#3D2A05", boxShadow: "0 0 14px rgba(232,176,75,0.45)" }}>{v.featured.badge}</span>
@@ -169,7 +169,7 @@ export function PartnerView({ v }: { v: any }) {
               </Fragment>))}
             </div>
           </div>
-          <aside style={{ flex: "1 1 300px", minWidth: "0", borderRadius: "18px", background: "linear-gradient(180deg, #FFFFFF, #F7FAFE)", boxShadow: "0 1px 2px rgba(12,25,117,0.06), 0 22px 46px rgba(12,25,117,0.1)", padding: "24px", display: "flex", flexDirection: "column", gap: "16px" }}>
+          <aside data-tour="account" style={{ flex: "1 1 300px", minWidth: "0", borderRadius: "18px", background: "linear-gradient(180deg, #FFFFFF, #F7FAFE)", boxShadow: "0 1px 2px rgba(12,25,117,0.06), 0 22px 46px rgba(12,25,117,0.1)", padding: "24px", display: "flex", flexDirection: "column", gap: "16px" }}>
             <div style={{ padding: "16px", borderRadius: "18px", background: "radial-gradient(circle at 20% 20%, #1C3F86, #0C1975 75%)", color: "#FFFFFF", display: "flex", flexDirection: "column", gap: "8px" }}>
               <span style={{ fontSize: "14px", color: "#FFD27A" }}>{t("حسابك", "Your account")}</span>
               <span style={{ fontFamily: "'Alexandria', sans-serif", fontWeight: "700", fontSize: "19px" }}>{t("التسجيل والتصفّح مجانًا", "Free to join and browse")}</span>

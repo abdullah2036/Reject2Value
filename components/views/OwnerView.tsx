@@ -41,7 +41,7 @@ export function OwnerView({ v }: { v: any }) {
           <filter id="rvGlow" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="1.6" /></filter>
         </defs>
       </svg>
-      <nav aria-label={t("القائمة", "Menu")} className="rv-nav" style={{ flex: "1 1 250px", boxSizing: "border-box", padding: "28px 18px", background: "linear-gradient(180deg,#040b30 0%,#061451 30%,#08185c 60%,#061048 85%,#040b33 100%)", color: "#D6E2F5", display: "flex", flexDirection: "column", gap: "6px" }}>
+      <nav data-tour="menu" aria-label={t("القائمة", "Menu")} className="rv-nav" style={{ flex: "1 1 250px", boxSizing: "border-box", padding: "28px 18px", background: "linear-gradient(180deg,#040b30 0%,#061451 30%,#08185c 60%,#061048 85%,#040b33 100%)", color: "#D6E2F5", display: "flex", flexDirection: "column", gap: "6px" }}>
         <div className="rv-logo" style={{ display: "flex", alignItems: "center", gap: "10px", padding: "0 10px 28px" }}>
           <svg aria-hidden="true" width="30" height="38" viewBox="0 0 64 80" style={{ overflow: "visible", filter: "drop-shadow(0 4px 8px rgba(0,0,0,0.4))" }}>
             <path d="M32 2 C32 2 4 36 4 52 A28 28 0 0 0 60 52 C60 36 32 2 32 2 Z" fill="url(#rvBase)" />
@@ -83,7 +83,7 @@ export function OwnerView({ v }: { v: any }) {
           </div>
           <Link href="/upload" style={{ display: "flex", alignItems: "center", height: "48px", padding: "0 22px", borderRadius: "14px", color: "#FFFFFF", textDecoration: "none", fontSize: "17px", fontWeight: "700", background: "#1971E5", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.5), 0 10px 22px rgba(25,113,229,0.35)" }}>{t("عيّنة جديدة", "New sample")}</Link>
         </div>
-        <section style={{ position: "relative", overflow: "hidden", borderRadius: "18px", background: "radial-gradient(circle at 18% 50%, #1C3F86 0%, #15307E 30%, #0C1975 60%, #08115A 100%)", color: "#FFFFFF", boxShadow: "0 30px 60px rgba(12,25,117,0.3)", padding: "36px max(24px, 3vw)", display: "flex", flexWrap: "wrap", gap: "36px", alignItems: "center" }}>
+        <section data-tour="rvi" style={{ position: "relative", overflow: "hidden", borderRadius: "18px", background: "radial-gradient(circle at 18% 50%, #1C3F86 0%, #15307E 30%, #0C1975 60%, #08115A 100%)", color: "#FFFFFF", boxShadow: "0 30px 60px rgba(12,25,117,0.3)", padding: "36px max(24px, 3vw)", display: "flex", flexWrap: "wrap", gap: "36px", alignItems: "center" }}>
           <div style={{ flex: "0 0 auto", position: "relative", width: "260px", height: "260px", marginInline: "auto" }}>
             <div aria-hidden="true" style={{ position: "absolute", inset: "-40px", borderRadius: "50%", background: "radial-gradient(closest-side, rgba(63,191,255,0.35), rgba(63,191,255,0))" }} />
             <div role="img" aria-label={t("مؤشر قيمة الرجيع ", "Brine value index ") + v.target + t(" من 100", " out of 100")} style={{ position: "absolute", inset: "0", borderRadius: "50%", background: v.ringBg, boxShadow: "0 0 50px rgba(25,113,229,0.45)" }}>
@@ -120,7 +120,7 @@ export function OwnerView({ v }: { v: any }) {
             </div>
           </div>
         </section>
-        <section style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+        <section data-tour="paths" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: "12px", flexWrap: "wrap" }}>
             <h2 style={{ margin: "0", fontFamily: "'Alexandria', sans-serif", fontWeight: "800", fontSize: "22px", color: "#0C1975" }}>{t("مقارنة المسارين", "Comparing the two paths")}</h2>
             <span style={{ fontSize: "15px", color: "#4A5B78" }}>{t("التكلفة والعائد بالريال تُحسب من بيانات السوق بعد التحقق المخبري", "Cost and return in SAR are calculated from market data after lab verification")}</span>
@@ -201,7 +201,7 @@ export function OwnerView({ v }: { v: any }) {
           </div>
         </section>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "20px" }}>
-          <section style={{ borderRadius: "18px", background: "linear-gradient(160deg, #FFF8E6 0%, #FDEBC2 100%)", boxShadow: "inset 0 1px 0 #FFFFFF, 0 22px 46px rgba(201,143,34,0.2)", padding: "26px", display: "flex", flexDirection: "column", gap: "14px", color: "#3D2A05" }}>
+          <section data-tour="next" style={{ borderRadius: "18px", background: "linear-gradient(160deg, #FFF8E6 0%, #FDEBC2 100%)", boxShadow: "inset 0 1px 0 #FFFFFF, 0 22px 46px rgba(201,143,34,0.2)", padding: "26px", display: "flex", flexDirection: "column", gap: "14px", color: "#3D2A05" }}>
             <span style={{ fontSize: "16px", fontWeight: "600", color: "#8A6316" }}>{t("الخطوة التالية", "Next step")}</span>
             <h3 style={{ margin: "0", fontFamily: "'Alexandria', sans-serif", fontWeight: "800", fontSize: "24px", lineHeight: "1.4" }}>{v.nextTitle}</h3>
             <span style={{ fontSize: "17px", lineHeight: "1.75", color: "#6E4E0E" }}>{v.nextText}</span>
@@ -222,7 +222,7 @@ export function OwnerView({ v }: { v: any }) {
               </div>
             </>)}
           </section>
-          <section style={{ borderRadius: "18px", background: "linear-gradient(180deg, #FFFFFF, #F7FAFE)", boxShadow: "0 1px 2px rgba(12,25,117,0.06), 0 22px 46px rgba(12,25,117,0.1)", padding: "26px", display: "flex", flexDirection: "column", gap: "14px" }}>
+          <section data-tour="offers" style={{ borderRadius: "18px", background: "linear-gradient(180deg, #FFFFFF, #F7FAFE)", boxShadow: "0 1px 2px rgba(12,25,117,0.06), 0 22px 46px rgba(12,25,117,0.1)", padding: "26px", display: "flex", flexDirection: "column", gap: "14px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <h3 style={{ margin: "0", fontFamily: "'Alexandria', sans-serif", fontWeight: "700", fontSize: "19px", color: "#0C1975" }}>{t("عروض على فرصك", "Offers on your opportunities")}</h3>
               {v.hasNewOffers && <span style={{ fontSize: "14px", fontWeight: "700", padding: "3px 10px", borderRadius: "999px", background: "linear-gradient(180deg, #FFE7A8, #E8B04B)", color: "#3D2A05" }}>{t("جديد", "New")}</span>}
