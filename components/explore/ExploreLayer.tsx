@@ -81,12 +81,12 @@ export function ExploreLayer() {
       {need && (
         <div className="rv-xneed" onClick={(e) => { if (e.target === e.currentTarget) setNeed(false); }}>
           <div className="card" role="dialog" aria-modal="true" aria-labelledby="rv-xneed-t">
-            <h2 id="rv-xneed-t">{t("أنشئ حسابًا مجانيًا لتنفيذ هذا", "Create a free account to do this")}</h2>
+            <h2 id="rv-xneed-t">{t("أنشئ حسابًا لتنفيذ هذا", "Create an account to do this")}</h2>
             <p>{owner
-              ? t("بحسابك المجاني تُحفظ عيّناتك، وتطلب التحقق المخبري، وتصلك عروض الشركات. واسم محطتك يبقى مخفيًا حتى توقيع اتفاقية السرية", "With a free account your samples are saved, you can request lab verification and receive offers from companies. Your plant's name stays hidden until an NDA is signed")
-              : t("بحسابك المجاني تبدي اهتمامك بالفرص، وتوقّع اتفاقيات السرية، وتتابع كل فرصة حتى الصفقة. وهوية المحطات تبقى مخفية حتى توقيع الطرفين", "With a free account you can express interest, sign NDAs and follow each opportunity through to a deal. Plants stay anonymous until both sides sign")}</p>
+              ? t("بحسابك تُحفظ عيّناتك، وتطلب التحقق المخبري، وتصلك عروض الشركات. واسم محطتك يبقى مخفيًا حتى توقيع اتفاقية السرية", "With an account your samples are saved, you can request lab verification and receive offers from companies. Your plant's name stays hidden until an NDA is signed")
+              : t("بحسابك تبدي اهتمامك بالفرص، وتوقّع اتفاقيات السرية، وتتابع كل فرصة حتى الصفقة. وهوية المحطات تبقى مخفية حتى توقيع الطرفين", "With an account you can express interest, sign NDAs and follow each opportunity through to a deal. Plants stay anonymous until both sides sign")}</p>
             <div className="row">
-              <a ref={first} className="btn p" href={`/signup?role=${role}&next=${next}`}>{t("أنشئ حسابًا مجانيًا", "Create a free account")}</a>
+              <a ref={first} className="btn p" href={`/signup?role=${role}&next=${next}`}>{t("أنشئ حسابًا", "Create account")}</a>
               <a className="btn s" href={`/signup?mode=login&next=${next}`}>{t("لديّ حساب، تسجيل الدخول", "I have an account, sign in")}</a>
               <button type="button" className="t" onClick={() => setNeed(false)}>{t("أكمل الاستكشاف", "Keep exploring")}</button>
             </div>

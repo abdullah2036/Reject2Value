@@ -11,7 +11,7 @@ const AUTH_EN: Record<keyof typeof AUTH_ERRORS, string> = {
   code: "That code isn't right. Check it and try again",
   team: 'Wrong email or password',
   not_found: "There's no account with this email. Check the spelling or create a new account",
-  demo: "This is a demo account for presentations only and can't be signed into. Create your own account for free",
+  demo: "This is a demo account for presentations only and can't be signed into. Create your own account",
   team_account: 'This email belongs to a Reject2Value team account. Sign in through the team portal',
   team_invalid: 'Enter your name and a valid email address',
   weak: 'That password is too short: use at least 10 characters',

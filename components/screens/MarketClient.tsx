@@ -84,7 +84,7 @@ export function MarketClient({ user, signedIn, isPartner, opps, mine }: { user: 
       k1: d(f(o).k1) ?? t("القيمة", "Value"), v1: f(o).v1 ?? '—', conf: CONF_L[o.confidence] ?? o.confidence,
       status: o.verified ? t("موثّقة مخبريًا", "Lab-verified") : t("أولية · بانتظار المختبر", "Preliminary · awaiting lab"), stBg: o.verified ? '#DFF9F3' : '#EEF2F5', stFg: o.verified ? '#0B8F6E' : '#4A5A68',
     })),
-    panelNote: !signedIn ? t("سجّل حسابًا لشركتك مجانًا لتبدي اهتمامك وتتابع مسار كل فرصة هنا", "Create a free company account to express interest and follow each opportunity here")
+    panelNote: !signedIn ? t("سجّل حسابًا لشركتك لتبدي اهتمامك وتتابع مسار كل فرصة هنا", "Create a company account to express interest and follow each opportunity here")
       : isPartner ? t("لم تبدِ اهتمامك بأي فرصة بعد، اختر فرصة واضغط «أبدِ اهتمامك»", "You haven't expressed interest in any opportunity yet. Pick one and press “Express interest”")
       : t("مسار الاهتمامات متاح لحسابات الشركات والمستثمرين", "The interest pipeline is for company and investor accounts"),
     myInterests: mine.filter((m) => m.stage !== 'declined').slice(0, 4).map((m) => ({ id: m.id, code: m.code, href: `/market/${m.code}`, ...stageInfo(m) })),
