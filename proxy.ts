@@ -43,5 +43,5 @@ export async function proxy(req: NextRequest) {
   return res;
 }
 
-// every page; not API routes, Next's own files or static files
-export const config = { matcher: ['/((?!api/|_next/|.*\\.[a-z0-9]+$).*)'] };
+// every page; not API routes, Next's own files, static files or the exhibition ticket page (/welcome, see next.config.ts)
+export const config = { matcher: ['/((?!api/|_next/|welcome(?:/|$)|.*\\.[a-z0-9]+$).*)'] };

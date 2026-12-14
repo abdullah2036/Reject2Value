@@ -15,6 +15,10 @@ const nextConfig: NextConfig = {
       ],
     }];
   },
+  // the exhibition ticket page: the QR code printed on the booth sign opens /welcome exactly
+  async rewrites() {
+    return { beforeFiles: [{ source: '/welcome', destination: '/welcome/index.html' }], afterFiles: [], fallback: [] };
+  },
   // ship the exported soft-sensor model (if present) with every server function
   outputFileTracingIncludes: { '/**': ['./ml/*.json.gz', './db/migrations/*.sql'] },
 };

@@ -111,6 +111,7 @@ lib/data/       samples, pipeline, deals, revenue
 lib/auth/       sign-in codes, sessions, roles
 lib/email/      Arabic email templates and delivery
 db/migrations/  database schema
+public/welcome/ exhibition ticket page, served at /welcome (the QR on the booth sign opens it)
 ```
 
 ---
