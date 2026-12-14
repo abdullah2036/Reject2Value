@@ -115,7 +115,7 @@ body{background:var(--bg);color:var(--tx);font-family:"IBM Plex Sans Arabic",sys
 .mine small{font-size:11.5px;color:var(--ink2)}
 .mine b{font-size:16px}
 .mine span{font-size:12.5px;color:#3A4B68}
-.tilt{transform:perspective(900px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg));transition:transform .25s ease-out;transform-style:preserve-3d}
+.tilt{transform:perspective(900px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg));transform-style:preserve-3d}
 .card{overflow:hidden;background:linear-gradient(135deg,#F6F9FC 0%,#E9F0F7 45%,#F4F7FB 70%,#E3ECF5 100%)!important}
 .holo{position:absolute;inset:0;pointer-events:none;z-index:2;border-radius:inherit;
   background:linear-gradient(115deg,rgba(255,255,255,0) 22%,rgba(214,228,240,.55) 34%,rgba(255,255,255,.95) 44%,rgba(196,214,232,.6) 50%,rgba(255,255,255,.9) 57%,rgba(205,222,238,.5) 66%,rgba(255,255,255,0) 78%);
@@ -318,7 +318,7 @@ $('form').addEventListener('submit',openInv);
 let BARS=[];
 function dateStr(){const d=new Date();return d.getDate()+' '+['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][d.getMonth()]}
 function barsFor(n){let h=2166136261;const out=[];for(let i=0;i<64;i++){h=Math.imul(h^(n.charCodeAt(i%n.length)+i*7),16777619)>>>0;out.push((h>>>5)%7===0?0:1+(h%3))}return out}
-function sweep(){if(moved)return;const t0=performance.now();const f=now=>{const p=Math.min(1,(now-t0)/1400);setTilt(-1+2*p,0);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function sweep(){if(!moved)sweepT0=performance.now()}
 function runRing_unused(){const arc=$('arc'),num=$('num'),C=263.9,target=82;
   setTimeout(()=>{const t0=performance.now(),D=1500;const step=now=>{const p=Math.min(1,(now-t0)/D),e=1-Math.pow(1-p,3);arc.style.strokeDashoffset=C*(1-e*target/100);num.textContent=dg(Math.round(e*target));if(p<1)requestAnimationFrame(step);else{try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}}};requestAnimationFrame(step)},900)}
 function runRedir(){let s=15;const put=()=>$('redir').textContent=T[L].redir(dg(s));
@@ -327,18 +327,33 @@ $('goBtn').addEventListener('click',()=>clearInterval(redirTimer));
 $('contact').addEventListener('click',()=>{clearInterval(redirTimer);$('redir').textContent=''});
 $('hint').addEventListener('click',()=>{askMotion();clearInterval(redirTimer);$('redir').textContent=''});
 function hideHint(){setTimeout(()=>$('hint').classList.add('gone'),2500)}
-/* holographic tilt (Hayyak "لمعة لؤلؤ") */
-let tiltOn=false;
+/* holographic tilt (Hayyak "لمعة لؤلؤ"): the card follows the phone's movement away from however it is being held
+   (that rest position re-centres over a few seconds), eased every frame; with no sensor it follows the pointer or sways */
+let tiltOn=false,moved=false,sensor=false,sweepT0=0,base=null,lastO=0;
+const S={x:0,y:0},P={x:0,y:0},cur={x:0,y:0};
 function setTilt(x,y){const t=$('tilt');if(!t)return;x=Math.max(-1,Math.min(1,x));y=Math.max(-1,Math.min(1,y));
-  t.style.setProperty('--ty',(x*9)+'deg');t.style.setProperty('--tx',(-y*7)+'deg');t.style.setProperty('--hp',(50+x*45)+'%')}
+  t.style.setProperty('--ty',(x*13)+'deg');t.style.setProperty('--tx',(-y*10)+'deg');t.style.setProperty('--hp',(50+Math.max(-1,Math.min(1,x+y*.5))*45)+'%')}
+window.addEventListener('deviceorientation',e=>{if(e.gamma==null||e.beta==null||!$('s-inv').classList.contains('on'))return;
+  const now=performance.now(),dt=lastO?Math.min(now-lastO,250):16;lastO=now;
+  if(!base)base={g:e.gamma,b:e.beta};
+  const k=1-Math.exp(-dt/2500);base.g+=(e.gamma-base.g)*k;base.b+=(e.beta-base.b)*k;
+  S.x=(e.gamma-base.g)/14;S.y=(e.beta-base.b)/14;sensor=true;
+  if(!moved&&Math.abs(S.x)+Math.abs(S.y)>.3){moved=true;hideHint();try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}}},true);
 function enableTilt(){if(tiltOn)return;tiltOn=true;
-  window.addEventListener('deviceorientation',e=>{if(e.gamma==null)return;setTilt(e.gamma/25,(e.beta-45)/25)},true);
-  const area=document.getElementById('s-inv');
-  area.addEventListener('pointermove',e=>{const r=$('tilt').getBoundingClientRect();setTilt((e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1)});
-  let t0=performance.now();const idle=now=>{if(!$('s-inv').classList.contains('on'))return requestAnimationFrame(idle);const k=(now-t0)/1000;if(!moved)setTilt(Math.sin(k*.9)*.6,Math.cos(k*.7)*.3);requestAnimationFrame(idle)};requestAnimationFrame(idle);
+  $('s-inv').addEventListener('pointermove',e=>{if(sensor)return;moved=true;const r=$('tilt').getBoundingClientRect();P.x=(e.clientX-r.left)/r.width*2-1;P.y=(e.clientY-r.top)/r.height*2-1});
+  const t0=performance.now();const step=now=>{if($('s-inv').classList.contains('on')){let x,y;
+      if(sweepT0&&now-sweepT0<1400&&!moved){x=-1+2*(now-sweepT0)/1400;y=0}
+      else if(sensor){x=S.x;y=S.y}else if(moved){x=P.x;y=P.y}
+      else{const k=(now-t0)/1000;x=Math.sin(k*.9)*.6;y=Math.cos(k*.7)*.3}
+      cur.x+=(x-cur.x)*.16;cur.y+=(y-cur.y)*.16;setTilt(cur.x,cur.y)}
+    requestAnimationFrame(step)};requestAnimationFrame(step);
 }
-let moved=false;window.addEventListener('deviceorientation',e=>{if(e.gamma!=null&&$('s-inv').classList.contains('on')&&!moved){moved=true;hideHint();try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}}});document.addEventListener('pointermove',()=>{if($('s-inv').classList.contains('on'))moved=true},{once:false});
-function askMotion(){try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){DeviceOrientationEvent.requestPermission().catch(()=>{})}}catch(e){}}
+/* iPhone only reports motion after the visitor allows it, and only asks from a tap: ask on "claim", on the hint,
+   and on any later tap on the ticket screen until it is allowed */
+let motionOk=false,asking=false;
+function askMotion(){if(motionOk||asking)return;try{const D=window.DeviceOrientationEvent;
+  if(D&&typeof D.requestPermission==='function'){asking=true;D.requestPermission().then(r=>{motionOk=r==='granted'}).catch(()=>{}).finally(()=>{asking=false})}else motionOk=true}catch(e){}}
+['touchend','click'].forEach(ev=>$('s-inv').addEventListener(ev,e=>{if(!e.target.closest('a,button'))askMotion()}));
 
 /* save ticket as a story image */
 const oceanImg=new Image();(function(){try{const m=getComputedStyle(document.querySelector('.sea')).backgroundImage.match(/url\(["']?([^"')]+)["']?\)/);if(m)oceanImg.src=m[1]}catch(e){}})();
