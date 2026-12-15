@@ -120,7 +120,6 @@ body{background:var(--bg);color:var(--tx);font-family:"IBM Plex Sans Arabic",sys
 .holo{position:absolute;inset:0;pointer-events:none;z-index:2;border-radius:inherit;
   background:linear-gradient(115deg,rgba(255,255,255,0) 22%,rgba(214,228,240,.55) 34%,rgba(255,255,255,.95) 44%,rgba(196,214,232,.6) 50%,rgba(255,255,255,.9) 57%,rgba(205,222,238,.5) 66%,rgba(255,255,255,0) 78%);
   background-size:260% 260%;background-position:var(--hp,50%) 50%;mix-blend-mode:normal;opacity:.38;transition:background-position .2s ease-out}
-.iconbtn{width:46px;height:46px;flex:none;border-radius:50%;border:1.5px solid #DCE4EE;background:#fff;color:#0C1975;display:grid;place-items:center;cursor:pointer}
 .hint{font-size:12.5px;color:var(--cyan);opacity:.9;display:flex;gap:6px;align-items:center}
 .savebtn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--ln);background:var(--gl);color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .sheet{position:fixed;inset:0;z-index:20;background:rgba(2,6,28,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px}
@@ -130,16 +129,21 @@ body{background:var(--bg);color:var(--tx);font-family:"IBM Plex Sans Arabic",sys
 .perf{position:relative;height:18px;margin:2px -20px 0;border-top:2px dashed var(--rule)}
 .perf i{position:absolute;top:-11px;width:22px;height:22px;border-radius:50%;background:#061a5c}
 .perf i:first-child{left:-11px}.perf i:last-child{right:-11px}
-.stub{display:flex;align-items:center;gap:10px;margin-top:-4px}
-.stub span{flex:1;min-width:0;font-size:15px;font-weight:600;color:var(--ink)}
-.stub a{height:46px;padding:0 20px;border-radius:999px;background:var(--gold);color:#061451;font-weight:700;font-size:15px;text-decoration:none;display:flex;align-items:center;white-space:nowrap;animation:glow 2.6s ease-in-out 2.6s infinite}
+.stub{display:flex;margin-top:-4px}
+/* the stub is the way in: it fills up while the platform's countdown runs */
+.board{position:relative;flex:1;overflow:hidden;height:52px;border-radius:999px;background:var(--gold);color:#061451;font-weight:700;font-size:16.5px;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:10px;animation:glow 2.6s ease-in-out 2.6s infinite}
+.board i{position:absolute;top:0;bottom:0;inset-inline-start:0;width:0;background:rgba(255,255,255,.42)}
+.board.run i{animation:fill 15s linear forwards}
+@keyframes fill{to{width:100%}}
+.board span,.board svg{position:relative}
+[dir=ltr] .board svg{transform:scaleX(-1)}
 .tkt{font-size:11.5px;letter-spacing:.12em;color:#8A97B5;font-family:'Alexandria',sans-serif;font-weight:500;direction:ltr}
 /* action bar */
 .bar{height:58px;border-radius:999px;padding:0 6px;padding-inline-start:18px;background:var(--gl);border:1px solid var(--ln);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:flex;align-items:center;gap:8px}
 .bar span{flex:1;min-width:0;font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar a{height:46px;padding:0 20px;border-radius:999px;background:var(--gold);color:#061451;font-weight:700;font-size:15px;text-decoration:none;display:flex;align-items:center;animation:glow 2.6s ease-in-out 3.4s infinite}
 @keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(232,176,75,.55)}50%{box-shadow:0 0 0 10px rgba(232,176,75,0)}}
-.redir{font-size:12px;color:var(--muted);text-align:center;opacity:.85}
+.redir{font-size:13.5px;line-height:1.6;min-height:22px;color:#DCE8FA;text-align:center;opacity:.9}
 @media (prefers-reduced-motion:reduce){.sea,.bub{animation:none}.in,.ttl .t span,.seal,.seal .lb{opacity:1!important;filter:none!important;transform:none!important;animation:none!important}.seal{transform:rotate(-11deg)!important}}
 
 /* boarding pass */
@@ -173,6 +177,10 @@ body{background:var(--bg);color:var(--tx);font-family:"IBM Plex Sans Arabic",sys
 .hint2 svg{animation:rock 1.6s ease-in-out infinite;transform-origin:50% 80%}
 @keyframes rock{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
 .hint2.gone{opacity:0;pointer-events:none}
+.acts{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:12px}
+.acts .hint2{margin:0;font-size:15px;padding:0 15px;gap:8px}
+.hint2.save svg{animation:none}
+@media (max-height:700px){#s-inv .col{gap:12px}#s-inv .wrapc{margin-top:4px}#s-inv .card{gap:10px}}
 .contact{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-size:13px;text-decoration:none;text-align:center}
 .contact b{color:#fff;font-weight:600}
 .contact .li{width:22px;height:22px;border-radius:5px;background:#0A66C2;color:#fff;display:grid;place-items:center;font:700 12px Arial,sans-serif}
@@ -209,8 +217,7 @@ body{background:var(--bg);color:var(--tx);font-family:"IBM Plex Sans Arabic",sys
     <form class="glass in" id="form" novalidate style="margin-top:auto;margin-bottom:auto;animation-delay:.15s">
       <h1 data-t="gateT"></h1>
       <p data-t="gateP"></p>
-      <label class="lbl"><span data-t="nameL"></span><input id="nm" autocomplete="given-name" maxlength="40"></label>
-      <label class="lbl"><span><span data-t="mailL"></span> <span data-t="opt" style="opacity:.7"></span></span><input id="em" type="email" inputmode="email" autocomplete="email" maxlength="80" placeholder="name@example.com" style="direction:ltr"></label>
+      <label class="lbl"><span data-t="nameL"></span><input id="nm" autocomplete="given-name" maxlength="40" enterkeyhint="go"></label>
       <button class="btn" type="button" id="openBtn" data-t="openB"></button>
       <span class="note" data-t="privacy"></span>
     </form>
@@ -225,7 +232,7 @@ body{background:var(--bg);color:var(--tx);font-family:"IBM Plex Sans Arabic",sys
 <!-- invitation -->
 <section class="scr" id="s-inv">
   <div class="col">
-    <div class="ttl"><div class="t" id="ttl"></div><div class="lat in" id="latInv" style="animation-delay:.9s">BENEATH THE SURFACE</div><button class="hint2 in" id="hint" type="button" style="animation-delay:1.8s"><svg width="16" height="24" viewBox="0 0 16 24" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="21" rx="3" fill="none" stroke="#7ADBE7" stroke-width="2"/><line x1="6" y1="19" x2="10" y2="19" stroke="#7ADBE7" stroke-width="2" stroke-linecap="round"/></svg><span id="hintT"></span></button></div>
+    <div class="ttl"><div class="t" id="ttl"></div><div class="lat in" id="latInv" style="animation-delay:.9s">BENEATH THE SURFACE</div><div class="acts in" style="animation-delay:1.8s"><button class="hint2" id="hint" type="button"><svg width="16" height="24" viewBox="0 0 16 24" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="21" rx="3" fill="none" stroke="#7ADBE7" stroke-width="2"/><line x1="6" y1="19" x2="10" y2="19" stroke="#7ADBE7" stroke-width="2" stroke-linecap="round"/></svg><span id="hintT"></span></button><button class="hint2 save" id="saveBtn" type="button"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#7ADBE7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span data-t="saveS"></span></button></div></div>
     <div class="wrapc in" style="animation-delay:.35s">
       <div class="tilt" id="tilt"><div class="card"><span class="holo" aria-hidden="true"></span>
         <div class="bph"><small data-t="bpK"></small><span class="tkt" id="tno">R2V · 0482</span></div>
@@ -238,12 +245,12 @@ body{background:var(--bg);color:var(--tx);font-family:"IBM Plex Sans Arabic",sys
         <div class="g3"><div><small data-t="gateK"></small><b data-t="gateV"></b></div><div><small data-t="dateK"></small><b class="num" dir="ltr" style="text-align:start" id="dt">14 DEC</b></div><div><small data-t="destK"></small><b data-t="destV"></b></div></div>
         <div class="perf"><i></i><i></i></div>
         <div class="bc"><div class="bars" id="bars"></div><div class="tags"><bdi dir="rtl">&rlm;#مياهثون3</bdi><bdi dir="rtl">&rlm;#ابتكر_للمياه</bdi></div></div>
-        <div class="stub"><span data-t="barT"></span><button class="iconbtn" id="saveBtn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></button><a id="goBtn" href="https://reject2value.vercel.app" data-t="go"></a></div>
+        <div class="stub"><a class="board" id="goBtn" href="https://reject2value.vercel.app"><i aria-hidden="true"></i><span data-t="go"></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></div>
       </div>
       </div>
     </div>
-    <div class="redir in" id="redir" style="animation-delay:2s;margin-top:auto"></div>
-    <a class="contact in" id="contact" style="animation-delay:2.4s" href="https://www.linkedin.com/in/jana-soqati-755734297" target="_blank" rel="noopener"><span class="li">in</span><span><span data-t="contactK"></span> · <b data-t="contactN"></b></span></a>
+    <div class="redir in" id="redir" style="animation-delay:2s"></div>
+    <a class="contact in" id="contact" style="animation-delay:2.4s;margin-top:auto" href="https://www.linkedin.com/in/jana-soqati-755734297" target="_blank" rel="noopener"><span class="li">in</span><span><span data-t="contactK"></span> · <b data-t="contactN"></b></span></a>
   </div>
 </section>
 
@@ -256,18 +263,18 @@ window.R2V_SAVE=function(v){try{fetch('/api/welcome',{method:'POST',headers:{'co
 <script>
 const PLATFORM='https://reject2value.vercel.app';
 const T={
- ar:{gateT:'عندك تذكرة من HydroNova',gateP:'سجّل اسمك لتستلم تذكرتك، وبيظهر اسمك عليها',nameL:'الاسم',mailL:'الإيميل',opt:'(اختياري)',openB:'استلم تذكرتك',
-   privacy:'نستخدم اسمك لهذه التذكرة فقط، وبريدك لنشاركك جديد المشروع إن رغبت',need:'اكتب اسمك أولًا',
+ ar:{gateT:'عندك تذكرة من HydroNova',gateP:'سجّل اسمك لتستلم تذكرتك، وبيظهر اسمك عليها',nameL:'الاسم',openB:'استلم تذكرتك',
+   privacy:'اسمك يُكتب على تذكرتك، ولا نطلب أي بيانات أخرى',need:'اكتب اسمك أولًا',
    hello:n=>`أهلًا ${n}`,prep:'نجهّز تذكرتك…',title:'ما تحت السطح',
    honor:'تذكرة باسم',toWhat:'إلى ما تحت السطح · منصة Reject2Value',whereK:'المكان',whereV:'معرض مياهثون',timeK:'المدة',timeV:'أقل من دقيقة',
    peekK:'لمحة من المنصة',peekH:'قيمة الرجيع في مؤشر واحد',fine:'رقم توضيحي من بيانات تجريبية',by:'',mineK:'معدنك من الرجيع',seal:'ضيف',
-   barT:'نكتشفها سوا؟',bpK:'بطاقة صعود · BOARDING PASS',fromA:'الرجيع',fromB:'BRINE',toA:'القيمة',toB:'VALUE',paxK:'المسافر',gateK:'البوابة',gateV:'مياهثون',dateK:'التاريخ',destK:'الوجهة',destV:'تحت السطح',contactK:'تواصل مع قائدة الفريق',contactN:'جنى سقطي',qrK:'خذ تذكرتك',qrS:'امسح الرمز وابدأ رحلتك',save:'احفظ تذكرتك وشاركها',hint:'حرّك جوالك',tip:'اضغط على الصورة مطولًا لحفظها',back:'رجوع',storyT:'رحلتي من الرجيع إلى القيمة',go:'اكتشف المنصة',redir:s=>`تفتح المنصة خلال ${s} ثوانٍ`},
- en:{gateT:'You have a ticket from HydroNova',gateP:'Enter your name to claim your ticket, and it will appear on it',nameL:'Name',mailL:'Email',opt:'(optional)',openB:'Claim your ticket',
-   privacy:'We use your name for this ticket only, and your email to share project updates if you wish',need:'Please enter your name first',
+   bpK:'بطاقة صعود · BOARDING PASS',fromA:'الرجيع',fromB:'BRINE',toA:'القيمة',toB:'VALUE',paxK:'المسافر',gateK:'البوابة',gateV:'مياهثون',dateK:'التاريخ',destK:'الوجهة',destV:'المنصة',contactK:'تواصل مع قائدة الفريق',contactN:'جنى سقطي',qrK:'خذ تذكرتك',qrS:'امسح الرمز وابدأ رحلتك',save:'احفظ تذكرتك وشاركها',saveS:'احفظ تذكرتك',hint:'حرّك جوالك',tip:'اضغط على الصورة مطولًا لحفظها',back:'رجوع',storyT:'رحلتي من الرجيع إلى القيمة',go:'ادخل المنصة بتذكرتك',redir:n=>`تذكرتك تفتح لك المنصة تلقائيًا خلال ${n===1?'ثانية':n===2?'ثانيتين':dg(n)+(n<11?' ثوانٍ':' ثانية')}`},
+ en:{gateT:'You have a ticket from HydroNova',gateP:'Enter your name to claim your ticket, and it will appear on it',nameL:'Name',openB:'Claim your ticket',
+   privacy:"Your name goes on your ticket. We don't ask for anything else",need:'Please enter your name first',
    hello:n=>`Hello, ${n}`,prep:'Preparing your ticket…',title:'Beneath the Surface',
    honor:'Ticket for',toWhat:'Beneath the surface · Reject2Value platform',whereK:'Where',whereV:'Miyahthon exhibition',timeK:'Takes',timeV:'Under a minute',
    peekK:'A glimpse of the platform',peekH:'The value of brine in one index',fine:'Illustrative figure from sample data',by:'',mineK:'Your mineral from the brine',seal:'GUEST',
-   barT:'Shall we explore it?',bpK:'BOARDING PASS · بطاقة صعود',fromA:'Brine',fromB:'الرجيع',toA:'Value',toB:'القيمة',paxK:'Passenger',gateK:'Gate',gateV:'Miyahthon',dateK:'Date',destK:'Destination',destV:'Beneath',contactK:'Contact the team lead',contactN:'Jana Soqati',qrK:'Get your ticket',qrS:'Scan and start your journey',save:'Save and share your ticket',hint:'Tilt your phone',tip:'Press and hold the image to save it',back:'Back',storyT:'My journey from brine to value',go:'Explore',redir:s=>`Opening the platform in ${s} seconds`}
+   bpK:'BOARDING PASS · بطاقة صعود',fromA:'Brine',fromB:'الرجيع',toA:'Value',toB:'القيمة',paxK:'Passenger',gateK:'Gate',gateV:'Miyahthon',dateK:'Date',destK:'Destination',destV:'Platform',contactK:'Contact the team lead',contactN:'Jana Soqati',qrK:'Get your ticket',qrS:'Scan and start your journey',save:'Save and share your ticket',saveS:'Save ticket',hint:'Tilt your phone',tip:'Press and hold the image to save it',back:'Back',storyT:'My journey from brine to value',go:'Enter the platform',redir:n=>`Your ticket opens the platform in ${n} second${n===1?'':'s'}`}
 };
 const MIN=[['Li','#7ADBE7'],['Ca','#07DDB9'],['Mg','#E8B04B'],['Na','#3FBFFF'],['K','#F09A6E']];
 const MINF={ar:{Li:['الليثيوم','يدخل في بطاريات الجوالات والسيارات الكهربائية'],Ca:['الكالسيوم','يدخل في مواد البناء ومعالجة المياه'],Mg:['المغنيسيوم','يدخل في السبائك الخفيفة والأسمدة الزراعية'],Na:['الصوديوم','يدخل في صناعة الكلور والصودا الكاوية'],K:['البوتاسيوم','يدخل في الأسمدة الزراعية وتغذية المحاصيل']},
@@ -302,8 +309,8 @@ function openInv(e){
   const name=$('nm').value.trim().replace(/\s+/g,' ');
   if(!name){$('nm').placeholder=T[L].need;$('nm').focus();return}
   begun=true; askMotion(); try{document.activeElement.blur()}catch(err){}
-  const email=$('em').value.trim();
-  try{if(typeof window.R2V_SAVE==='function')window.R2V_SAVE({name,email,lang:L,at:new Date().toISOString()})}catch(err){}
+  try{if(typeof window.R2V_SAVE==='function')window.R2V_SAVE({name,lang:L,at:new Date().toISOString()})}catch(err){}
+  $('goBtn').href=PLATFORM+'/?lang='+L; // the platform opens in the language the visitor picked
   $('hello').textContent=T[L].hello(name.split(' ')[0]); $('nmShow').textContent=name;
   $('tno').textContent='R2V · '+String(1000+Math.floor(Math.random()*9000));
   $('dt').textContent=dateStr();
@@ -313,7 +320,7 @@ function openInv(e){
 }
 $('openBtn').addEventListener('click',openInv);
 $('form').addEventListener('submit',openInv);
-['nm','em'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')openInv(e)}));
+$('nm').addEventListener('keydown',e=>{if(e.key==='Enter')openInv(e)});
 
 let BARS=[];
 function dateStr(){const d=new Date();return d.getDate()+' '+['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][d.getMonth()]}
@@ -321,12 +328,16 @@ function barsFor(n){let h=2166136261;const out=[];for(let i=0;i<64;i++){h=Math.i
 function sweep(){if(!moved)sweepT0=performance.now()}
 function runRing_unused(){const arc=$('arc'),num=$('num'),C=263.9,target=82;
   setTimeout(()=>{const t0=performance.now(),D=1500;const step=now=>{const p=Math.min(1,(now-t0)/D),e=1-Math.pow(1-p,3);arc.style.strokeDashoffset=C*(1-e*target/100);num.textContent=dg(Math.round(e*target));if(p<1)requestAnimationFrame(step);else{try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}}};requestAnimationFrame(step)},900)}
-function runRedir(){let s=15;const put=()=>$('redir').textContent=T[L].redir(dg(s));
-  setTimeout(()=>{put();redirTimer=setInterval(()=>{s--;if(s>0)put();else{clearInterval(redirTimer);try{window.location.href=PLATFORM}catch(e){}}},1000)},2600)}
+let redirStopped=false;
+function runRedir(){let s=15;const put=()=>$('redir').textContent=T[L].redir(s);put();
+  setTimeout(()=>{if(redirStopped)return;$('goBtn').classList.add('run');
+    redirTimer=setInterval(()=>{s--;if(s>0)put();else{clearInterval(redirTimer);try{window.location.href=$('goBtn').href}catch(e){}}},1000)},2600)}
+/* a visitor who taps anything else on the ticket stays on it */
+function stopRedir(){redirStopped=true;clearInterval(redirTimer);$('goBtn').classList.remove('run');$('redir').textContent=''}
 $('goBtn').addEventListener('click',()=>clearInterval(redirTimer));
-$('contact').addEventListener('click',()=>{clearInterval(redirTimer);$('redir').textContent=''});
-$('hint').addEventListener('click',()=>{askMotion();clearInterval(redirTimer);$('redir').textContent=''});
-function hideHint(){setTimeout(()=>$('hint').classList.add('gone'),2500)}
+$('contact').addEventListener('click',stopRedir);
+$('hint').addEventListener('click',()=>{askMotion();stopRedir()});
+function hideHint(){setTimeout(()=>{$('hint').classList.add('gone');setTimeout(()=>{$('hint').style.display='none'},600)},2500)}
 /* holographic tilt (Hayyak "لمعة لؤلؤ"): the card follows the phone's movement away from however it is being held
    (that rest position re-centres over a few seconds), eased every frame; with no sensor it follows the pointer or sways */
 let tiltOn=false,moved=false,sensor=false,sweepT0=0,base=null,lastO=0;
@@ -412,7 +423,7 @@ async function drawTicket(){
   return await new Promise(r=>c.toBlob(r,'image/png'));
 }
 $('saveBtn').addEventListener('click',async()=>{
-  clearInterval(redirTimer);$('redir').textContent='';
+  stopRedir();
   const blob=await drawTicket();if(!blob)return;
   const url=URL.createObjectURL(blob);$('shot').src=url;$('tip').textContent=T[L].tip;$('saveBtn').setAttribute('aria-label',T[L].save);$('closeSheet').textContent=T[L].back;$('sheet').hidden=false;
   const f=new File([blob],'Reject2Value-ticket.png',{type:'image/png'});
